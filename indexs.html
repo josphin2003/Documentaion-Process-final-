@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Process</title>
+
+  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="./style.css">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+      
+
+        .menu-toggle {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #202b68;
+            border: none;
+            color: #fff;
+        }
+
+        .menu-toggle:hover,
+        .menu-toggle:focus {
+            background: #141cab;
+            color: #fff;
+        }
+
+        .page-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 18px;
+            width: 100%;
+        }
+
+
+        .category-sidebar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 0 0 80px;
+            width: 80px;
+            min-width: 80px;
+            min-height: calc(100vh - 36px);
+            height: auto;
+            padding: 20px 10px;
+            background: #D6E6F5;
+            border-radius: 30px;
+            position: relative;
+            top: auto;
+            left: auto;
+            z-index: 1;
+            overflow-x: hidden;
+            overflow-y: auto;
+            box-shadow: 5px 0 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .category-sidebar .logo-section {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .category-sidebar .logo {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .category-sidebar .logo-expanded {
+            display: none;
+        }
+
+        /* Hide text & dropdowns when collapsed */
+        .category-sidebar:not(.expanded) .logo-divider,
+        .category-sidebar:not(.expanded) .category-heading,
+        .category-sidebar:not(.expanded) .category-title,
+        .category-sidebar:not(.expanded) .accordion-header > button,
+        .category-sidebar:not(.expanded) .accordion-collapse,
+        .category-sidebar:not(.expanded) .sidebar-note > div {
+            display: none !important;
+        }
+
+        /* Center icons inside rounded square shapes when collapsed */
+        .category-sidebar:not(.expanded) .accordion {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .category-sidebar:not(.expanded) .accordion-item {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 0;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-sidebar:not(.expanded) .accordion-header {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-sidebar:not(.expanded) .accordion-header > a.accordion-button {
+            width: 100%;
+            height: 100%;
+            padding: 0 ;
+            margin: 0 ;
+            display: flex ;
+            align-items: center ;
+            justify-content: center ;
+            background: transparent ;
+            box-shadow: none;
+            color: #202b68;
+        }
+
+        .category-sidebar:not(.expanded) .category-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-size: 20px;
+            line-height: 1;
+            margin: 0 ;
+        }
+
+        .category-sidebar:not(.expanded) .sidebar-note {
+            width: 46px;
+            height: 46px;
+            padding: 0 !important;
+            border-radius: 50%;
+            background: #202b68;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-sidebar:not(.expanded) .sidebar-note i {
+            margin: 0 !important;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+       
+        .category-sidebar.expanded {
+            align-items: stretch;
+            flex: 0 0 350px;
+            width: 300px;
+            min-width: 400px;
+            padding: 18px 14px;
+            border-radius: 16px;
+        }
+
+        .category-sidebar.expanded .logo-collapsed {
+            display: none;
+        }
+
+        .category-sidebar.expanded .logo-expanded {
+            display: block;
+            width: auto;
+            max-width: 180px;
+            height: auto;
+        }
+
+        .category-heading {
+            color: #202b68;
+            padding: 8px 10px 18px;
+        }
+
+        .category-heading h5 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .category-sidebar .accordion-item {
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 0;
+            border-radius: 9px;
+        }
+
+        .category-sidebar .accordion-button::after {
+            display: none;
+        }
+
+        .category-sidebar .accordion-button:not(.collapsed) {
+            color: #202b68;
+            background: #ffffff;
+        }
+
+        .category-sidebar .accordion-body {
+            background: #ffffff;
+        }
+
+        .category-links {
+            margin: 0;
+            padding-left: 20px;
+            color: #000000;
+            line-height: 2.2;
+        }
+
+        .category-links a {
+            text-decoration: none;
+            color: #404b68;
+            display: block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            margin-bottom: 15px;
+        }
+
+        .category-links a:hover {
+            color: #fffefe;
+            background-color: #0464f5;
+            padding-left: 50px;
+        }
+
+        .slide-content {
+            flex: 1 1 0;
+            min-width: 0;
+            width: 100%;
+        }
+
+        /* Navbar top-bar rounded corners */
+        .slide-content > .navbar {
+            border-radius: 20px ;
+            min-height: 68px;
+        }
+
+        #carouselExampleContent {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .carousel-inner {
+            overflow: hidden;
+        }
+
+        .carousel-item>div {
+            max-width: 100%;
+        }
+
+        
+        .slide-nav-btn {
+            background-color: #202b68;
+            color: #ffffff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.2s ease-in-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 20px;
+            margin-right: 20px;
+            
+        }
+
+        .slide-nav-btn:hover {
+            background-color: #141cab;
+            color: #ffffff;
+        }
+
+        @media (max-width: 767.98px) {
+            .page-layout {
+                display: block;
+                padding: 10px;
+            }
+
+            .category-sidebar,
+            .category-sidebar.expanded {
+                width: 100%;
+                min-width: 100%;
+                min-height: auto;
+                margin-bottom: 15px;
+            }
+
+            
+        }
+
+
+
+        
+    </style>
+</head>
+
+<body>
+
+    <div class="page-layout" id="pageLayout">
+
+        <!-- SIDEBAR -->
+        <aside class="category-sidebar" id="categorySidebar">
+            <div class="logo-section">
+                <img src="./Blue T Symbol with Red Globe.png" alt="TCP Logo" class="logo logo-collapsed" style="height: 80px;">
+                <img src="./TCP LOGO 8.png" alt="TCP Expanded Logo" class="logo logo-expanded">
+            </div>
+            
+            <div class="logo-divider"></div>
+
+            <div class="category-heading">
+                <h5>UI/UX DESIGNING :</h5>
+            </div>
+
+            <div class="accordion" id="categoryAccordion">
+
+                <!-- UI/UX DESIGN -->
+               <div class="accordion-item">
+                    <h2 class="accordion-header d-flex align-items-center">
+                        <a href="indexs.html" class="accordion-button collapsed text-decoration-none">
+                            <span class="category-icon"><i class="fa-solid fa-pen-ruler"></i></span>
+                            <span class="category-title ms-2 text-nowrap">Expo Designs</span>
+                        </a>
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#uiuxMenu">
+                            <i class="fa-solid fa-caret-down dropdown-icon ms-auto"></i>
+                        </button>
+                    </h2>
+
+                    <div id="uiuxMenu" class="accordion-collapse collapse" data-bs-parent="#categoryAccordion">
+                        <div class="accordion-body">
+                            <ul class="category-links">
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="0">PROCESS DOCUMENTATION</a></li>
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="1">PROCESS OVERVIEW</a></li>
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="2"><strong>STEP 01 -</strong> Expo Shortlisting & Team Update </a></li>
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="3"><strong>STEP 02 - </strong>Mockup Landing Page Creation</a></li>
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="4"><strong>STEP 03 - </strong>Website Analysis & Landing Page Structure</a></li>
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="5"><strong>STEP 04 - </strong>Figma Design Process</a></li>
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="6"><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Empathize & Define</a></li>
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="7"><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Ideate & Design</a></li>
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="8"><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Prototype & Test Test</a></li>
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="9"><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Quality Check & Development Handoff</a></li>
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="10"><strong>PROCESS SUMMARY - </strong>Expo to Development, End to End</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHOTOSHOP -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header d-flex align-items-center">
+                        <a href="photoshop.html" class="accordion-button collapsed text-decoration-none">
+                            <span class="category-icon"><i class="fa-solid fa-image"></i></span>
+                            <span class="category-title ms-2">PHOTOSHOP</span>
+                        </a>
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#photoshopMenu">
+                            <i class="fa-solid fa-caret-down dropdown-icon ms-auto"></i>
+                        </button>
+                    </h2>
+
+                    <div id="photoshopMenu" class="accordion-collapse collapse" data-bs-parent="#categoryAccordion">
+                        <div class="accordion-body">
+                            <ul class="category-links">
+                                <li><a href="#">Week 1 at a Glance</a></li>
+                                <li><a href="#">What Is Graphic Design?</a></li>
+                                <li><a href="#">Color Modes & Resolution</a></li>
+                                                                <li><a href="#">Color Modes & Resolution</a></li>
+                                <li><a href="#">File Formats</a></li>
+                                <li><a href="#">Core Design Principles (1 of 2)</a></li>
+                                <li><a href="#">Core Design Principles (2 of 2)</a></li>
+                                <li><a href="#">Brand Colors & Color Psychology</a></li>
+                                <li><a href="#">Typefaces & Pairing</a></li>
+    <li><a href="#">Type Mechanics & Hierarchy</a></li>
+        <li><a href="#">Apply What You've Learned</a></li>
+
+
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="sidebar-note mt-auto pt-3">
+                <i class="fa-solid fa-book-open me-2"></i>
+                <div>
+                    TCP Process Documentation<br>
+                    Select a topic to open its slide.
+                </div>
+            </div>
+        </aside>
+
+        <div class="slide-content" id="slideContent">
+            
+            <!-- NAVBAR  -->
+            <nav class="navbar navbar-light bg-white shadow-sm px-3 mb-4 rounded-pill">
+                <div class="container-fluid d-flex align-items-center">
+                    <div class="vr mx-3 align-self-center" style="height: 45px; width: 2px; opacity: 0.5; background-color: #202b68;"></div>
+
+                    <div class="d-flex flex-column justify-content-center">
+                        <p class="mb-0 fw-bold">Process documentation</p>
+                    </div>
+
+                    <button class="btn menu-toggle rounded-circle ms-auto" type="button" id="sidebarToggleBtn"
+                        aria-controls="categorySidebar" aria-label="Toggle categories" aria-expanded="false">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <!--  SLIDE  -->
+            <div id="carouselExampleContent" class="carousel slide mx-auto" style="width: 98%;">
+                
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="slideheading">
+                        <h1>UI/UX DESIGNING</h1>
+                        <p>Landing Page Design Workflow - from expo shortlisting to development handoff.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-inner rounded-5">
+                  
+                    <!-- SLIDE 1 -->
+                <div class="carousel-item active" id="carouselExampleContent1">
+    <div class="d-flex flex-column justify-content-center bg-subtle-success bg-1 rounded-5 position-relative overflow-hidden workflow-cover-slide"
+        style="min-height: 600px; width: 100%; height: auto; padding: 70px; background-color: #202b68;">
+
+        <i class="fa-solid fa-circle cover-circle circle-top"
+            style="position: absolute; color: #141cab; opacity: 1; z-index: 1; pointer-events: none; font-size: 380px; top: -200px; right: -170px;"></i>
+        <i class="fa-solid fa-circle cover-circle circle-bottom"
+            style="position: absolute; color: #141cab; opacity: 1; z-index: 1; pointer-events: none; font-size: 400px; left: -230px; bottom: -170px;"></i>
+
+        <div class="content" style="margin-bottom: 50px; position: relative; z-index: 2; max-width: 100%;">
+            <span class="section d-inline-block"
+                style="color: #f2a900; font-size: 18px; font-weight: 700; border-left: 6px solid #f2a900; padding-left: 12px; position: relative;">
+                PROCESS DOCUMENTATION
+            </span>
+
+            <h1 style="color: white; font-size: clamp(28px, 4.5vw, 52px); line-height: 1.2;" class="mt-3">
+                Landing Page Design Workflow
+            </h1>
+            <p class="fg-emphasis-secondary mb-3 subtitle" style="color: white; font-size: clamp(16px, 2vw, 20px);">
+                From Expo Shortlisting to Development Handoff
+            </p>
+
+            <div class="line mb-3"></div>
+
+            <div class="tag d-flex flex-wrap align-items-center gap-2">
+                <span style="color: #d2ddf7;">Designs</span>
+                <span class="dot" style="color: #f2a900; font-size: 20px;">•</span>
+                <span style="color: #d2ddf7;">Development</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .workflow-cover-slide {
+        min-height: 460px !important;
+        padding: 45px 35px !important;
+    }
+
+    .workflow-cover-slide .circle-top {
+        font-size: 240px !important;
+        top: -120px !important;
+        right: -100px !important;
+    }
+
+    .workflow-cover-slide .circle-bottom {
+        font-size: 260px !important;
+        left: -140px !important;
+        bottom: -110px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .workflow-cover-slide {
+        min-height: auto !important;
+        padding: 28px 20px !important;
+        border-radius: 20px !important;
+    }
+
+    .workflow-cover-slide .content {
+        margin-bottom: 16px !important;
+    }
+
+    .workflow-cover-slide .section {
+        font-size: 14px !important;
+    }
+
+    .workflow-cover-slide .circle-top {
+        font-size: 160px !important;
+        top: -80px !important;
+        right: -65px !important;
+    }
+
+    .workflow-cover-slide .circle-bottom {
+        font-size: 170px !important;
+        left: -95px !important;
+        bottom: -75px !important;
+    }
+}
+</style>
+
+                    <!-- SLIDE 2 -->
+                    <div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-2 rounded-5 process-overview-slide"
+        style="height:auto; min-height:600px; width:100%; padding:30px 35px; background-color:#ffffff;">
+
+        <div class="overview mb-3">
+            <span class="label" style="color:#e69a00; font-size:13px; font-weight:700;">PROCESS OVERVIEW</span>
+            <h2 style="color:#202b68; font-family:Poppins,serif; font-size:36px; font-weight:bold; margin-top:10px;">
+                Five Steps, Expo to Launch
+            </h2>
+        </div>
+
+        <div class="container-fluid px-0 my-3">
+            <div class="d-flex align-items-center justify-content-between gap-2 flex-nowrap process-steps-row">
+
+                <!-- Card 1 -->
+                <div class="card border-0 d-flex flex-column align-items-center justify-content-center text-center"
+                    style="flex:1; min-width:0; min-height:220px; height:auto; background:#edf3fc; border-radius:12px; padding:20px 8px;">
+                    <div class="number mx-auto mb-3"
+                        style="width:60px; height:60px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; flex-shrink:0;">
+                        01
+                    </div>
+                    <h3 style="color:#202b68; font-size:18px; font-weight:700; margin:0; word-break:break-word;">Shortlist &amp;<br>Update</h3>
+                </div>
+
+                <div class="step-arrow" style="color:#e69a00; font-size:20px; flex-shrink:0;">
+                    <i class="fa-solid fa-right-long"></i>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card border-0 d-flex flex-column align-items-center justify-content-center text-center"
+                    style="flex:1; min-width:0; min-height:220px; height:auto; background:#edf3fc; border-radius:12px; padding:20px 8px;">
+                    <div class="number mx-auto mb-3"
+                        style="width:60px; height:60px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; flex-shrink:0;">
+                        02
+                    </div>
+                    <h3 style="color:#202b68; font-size:18px; font-weight:700; margin:0; word-break:break-word;">Product<br>Website Analysis</h3>
+                </div>
+
+                <div class="step-arrow" style="color:#e69a00; font-size:20px; flex-shrink:0;">
+                    <i class="fa-solid fa-right-long"></i>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card border-0 d-flex flex-column align-items-center justify-content-center text-center"
+                    style="flex:1; min-width:0; min-height:220px; height:auto; background:#edf3fc; border-radius:12px; padding:20px 8px;">
+                    <div class="number mx-auto mb-3"
+                        style="width:60px; height:60px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; flex-shrink:0;">
+                        03
+                    </div>
+                    <h3 style="color:#202b68; font-size:18px; font-weight:700; margin:0; word-break:break-word;">Mockup<br>Creation</h3>
+                </div>
+
+                <div class="step-arrow" style="color:#e69a00; font-size:20px; flex-shrink:0;">
+                    <i class="fa-solid fa-right-long"></i>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card border-0 d-flex flex-column align-items-center justify-content-center text-center"
+                    style="flex:1; min-width:0; min-height:220px; height:auto; background:#cadcfc; border-radius:12px; padding:20px 8px;">
+                    <div class="number mx-auto mb-3"
+                        style="width:60px; height:60px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; flex-shrink:0;">
+                        04
+                    </div>
+                    <h3 style="color:#202b68; font-size:18px; font-weight:700; margin:0; word-break:break-word;">Figma<br>Design</h3>
+                </div>
+
+                <div class="step-arrow" style="color:#e69a00; font-size:20px; flex-shrink:0;">
+                    <i class="fa-solid fa-right-long"></i>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="card border-0 d-flex flex-column align-items-center justify-content-center text-center"
+                    style="flex:1; min-width:0; min-height:220px; height:auto; background:#edf3fc; border-radius:12px; padding:20px 8px;">
+                    <div class="number mx-auto mb-3"
+                        style="width:60px; height:60px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; flex-shrink:0;">
+                        05
+                    </div>
+                    <h3 style="color:#202b68; font-size:18px; font-weight:700; margin:0; word-break:break-word;">QC<br>Handoff</h3>
+                </div>
+
+            </div>
+        </div>
+
+        <p style="color:#758098; font-size:12px; line-height:1.6; margin-top:15px; margin-bottom:5px;">
+            Step 04 applies a Design Thinking approach (Empathize → Define → Ideate → Design → Prototype → Test) inside the Figma design phase.
+        </p>
+
+        <p style="color:#758098; font-size:12px; text-align:end; margin:0;">02</p>
+    </div>
+</div>
+
+<style>
+@media (max-width: 100px) {
+    .process-overview-slide {
+        min-height: auto !important;
+        padding: 24px 20px !important;
+    }
+
+    .process-overview-slide h2 {
+        font-size: 28px !important;
+    }
+
+    .process-overview-slide .process-steps-row {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 12px !important;
+    }
+
+    .process-overview-slide .card {
+        flex: 0 1 calc(50% - 28px) !important;
+        min-width: 150px !important;
+        min-height: 185px !important;
+    }
+
+    .process-overview-slide .card h3 {
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .process-overview-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .process-overview-slide h2 {
+        font-size: 22px !important;
+    }
+
+    .process-overview-slide .process-steps-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .process-overview-slide .card {
+        flex: none !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        min-height: 150px !important;
+    }
+
+    .process-overview-slide .step-arrow {
+        align-self: center;
+        transform: rotate(90deg);
+        margin: 2px 0;
+    }
+}
+</style>
+
+                    <!-- SLIDE 3 -->
+                   <div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 step01-slide"
+        style="height:auto; min-height:600px; width:100%; padding: 30px 40px; background-color: white;">
+
+        <div class="overview mb-3">
+            <span class="label" style="color: #e69a00; font-size: 15px; font-weight: 700;">STEP 01</span>
+            <h2 class="step01-title" style="color: #202b68; font-family:Poppins,sans-serif; font-size:clamp(22px, 3vw, 32px); font-weight:bold; margin-top:8px;">
+                Expo Shortlisting &amp; Team Update
+            </h2>
+        </div>
+
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5 col-md-12">
+                <p class="step01-lead" style="color: #202b68; font-size: 19px; line-height: 1.7; margin: 0;">
+                    Once the shortlisted expo company is finalized, the Digital Marketing team records the selection in the shared tracking sheet — kicking off the design workflow for that company's landing page.
+                </p>
+            </div>
+
+            <div class="col-lg-7 col-md-12">
+                <div class="row align-items-center g-2 step01-flow">
+                    <div class="col-12 col-sm">
+                        <div class="process-card"
+                            style="min-height: 145px; height: auto; background-color: #edf3fc; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px 10px; color: #202b68; font-size: 16px; font-weight: 700; box-shadow: 0 3px 7px rgba(0,0,0,0.10);">
+                            Expo Company<br>Shortlisted
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-auto text-center px-1 step-arrow">
+                        <i class="fa-solid fa-right-long" style="color: #e69a00; font-size: 22px;"></i>
+                    </div>
+
+                    <div class="col-12 col-sm">
+                        <div class="process-card"
+                            style="min-height: 145px; height: auto; background-color: #cadcfc; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px 10px; color: #202b68; font-size: 16px; font-weight: 700; box-shadow: 0 3px 7px rgba(0,0,0,0.10);">
+                            Recorded in<br>Tracking Sheet
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-auto text-center px-1 step-arrow">
+                        <i class="fa-solid fa-right-long" style="color: #e69a00; font-size: 22px;"></i>
+                    </div>
+
+                    <div class="col-12 col-sm">
+                        <div class="process-card"
+                            style="min-height: 145px; height: auto; background-color: #202b68; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px 10px; color: white; font-size: 16px; font-weight: 700; box-shadow: 0 3px 7px rgba(0,0,0,0.10); border-left: 5px solid #e69a00;">
+                            Digital<br>Marketing<br>Team Updated
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 pt-2">
+            <p style="color: #758098; font-size: 14px; font-style: italic; margin-bottom: 0;">
+                Outcome: every team has visibility into which expo accounts are in production.
+            </p>
+        </div>
+
+        <div class="text-end mt-3">
+            <span style="color: #758098; font-size: 14px;">03</span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .step01-slide {
+        min-height: auto !important;
+        padding: 24px 22px !important;
+    }
+
+    .step01-lead {
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .step01-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .step01-lead {
+        font-size: 14.5px !important;
+    }
+
+    .step01-slide .process-card {
+        min-height: 95px !important;
+        font-size: 15px !important;
+    }
+
+    .step01-slide .step-arrow i {
+        transform: rotate(90deg);
+        margin: 4px 0;
+    }
+}
+</style>
+
+                    <!-- SLIDE 4 -->
+                   <div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 step02-slide"
+        style="height:auto; min-height:600px; width:100%; padding: 60px 65px; background-color: white;">
+
+        <div class="overview mb-3">
+            <span class="label" style="color: #e69a00; font-size: 15px; font-weight: 700;">STEP 02</span>
+            <h2 class="step02-title" style="color: #202b68; font-family: Poppins, serif; font-size: clamp(22px, 3vw, 32px); font-weight: bold; margin-top: 8px;">
+                Mockup Landing Page Creation
+            </h2>
+        </div>
+
+        <div class="row align-items-center">
+            <div class="col-12">
+                <p class="step02-lead" style="color: #202b68; font-size: 19px; line-height: 1.6; margin-bottom: 20px;">
+                    For each website, a mockup landing page design is created. To build it, the design team reviews two core inputs before laying out the page.
+                </p>
+            </div>
+
+            <div class="col-12">
+                <div class="row align-items-stretch g-2 step02-flow">
+                    <div class="col-12 col-md text-center d-flex">
+                        <div class="process-card w-100"
+                            style="min-height: 148px; height: auto; background-color: #eef3fc; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 12px; color: #202b68; font-size: 16px; font-weight: 700; box-shadow: 0 3px 7px rgba(0,0,0,0.10);">
+                            <div class="number mb-2"
+                                style="width:50px; height:50px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; flex-shrink:0;">
+                                01
+                            </div>
+                            <h6 class="fw-bold mb-1">The Product</h6>
+                            <p class="mb-0" style="font-size: 13px; color: #202b68; font-weight: 400;">
+                                Understand the product being showcased at the expo — features, positioning, and audience.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-auto d-flex align-items-center justify-content-center px-1 step-arrow">
+                        <i class="fa-solid fa-right-long" style="color: #e69a00; font-size: 22px;"></i>
+                    </div>
+
+                    <div class="col-12 col-md text-center d-flex">
+                        <div class="process-card w-100"
+                            style="min-height: 148px; height: auto; background-color: #eef3fc; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 12px; color: #202b68; font-size: 16px; font-weight: 700; box-shadow: 0 3px 7px rgba(0,0,0,0.10);">
+                            <div class="number mb-2"
+                                style="width:50px; height:50px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; flex-shrink:0;">
+                                02
+                            </div>
+                            <h6 class="fw-bold mb-1">Production Script</h6>
+                            <p class="mb-0" style="font-size: 13px; color: #202b68; font-weight: 400;">
+                                Review the product script written by the Animation team to align tone, story beats, and video content.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-auto d-flex align-items-center justify-content-center px-1 step-arrow">
+                        <i class="fa-solid fa-right-long" style="color: #e69a00; font-size: 22px;"></i>
+                    </div>
+
+                    <div class="col-12 col-md d-flex">
+                        <div class="process-card w-100"
+                            style="min-height: 148px; height: auto; background-color: #202b68; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px 12px; color: white; font-size: 16px; font-weight: 700; box-shadow: 0 3px 7px rgba(0,0,0,0.10); border-left:5px solid #e69a00;">
+                            Mockup<br>Landing Page
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <p style="color: #758098; font-size: 14px; font-style: italic; margin-bottom: 0;">
+                Outcome: every team has visibility into which expo accounts are in production.
+            </p>
+        </div>
+
+        <div class="text-end mt-2">
+            <span style="color: #758098; font-size: 13px;">04</span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .step02-slide {
+        min-height: auto !important;
+        padding: 32px 24px !important;
+    }
+
+    .step02-lead {
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .step02-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .step02-lead {
+        font-size: 14.5px !important;
+    }
+
+    .step02-slide .process-card {
+        min-height: 110px !important;
+    }
+
+    .step02-slide .step-arrow i {
+        transform: rotate(90deg);
+        margin: 4px 0;
+    }
+}
+</style>
+
+                    <!-- SLIDE 5 -->
+                    <!-- SLIDE 5 -->
+ <div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 step03-slide"
+        style="height:auto; min-height:600px; width:100%; padding: 60px 65px; background-color: white;">
+
+        <div class="overview mb-3">
+            <span class="label" style="color: #e69a00; font-size: 15px; font-weight: 700;">
+                STEP 03
+            </span>
+
+            <h2 class="step03-title"
+                style="color: #202b68; font-family: Poppins, sans-serif; font-size: clamp(22px, 3vw, 32px); font-weight: bold; margin-top: 8px;">
+                Website Analysis &amp; Landing Page Structure
+            </h2>
+        </div>
+
+        <div class="row align-items-center mx-0">
+            <div class="col-12 col-lg-10 px-0">
+                <p class="step03-lead" style="color: #202b68; font-size: 19px; line-height: 1.6; margin-bottom: 20px;">
+                    The existing website is analyzed page by page to define the landing page mockup structure below
+                </p>
+            </div>
+
+            <div class="row mt-2 g-3 mx-0 w-100 px-0">
+                <div class="col-12 col-md-6 pe-md-4 px-0">
+                    <div class="processs d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3"
+                        style="background:#eef3fc; min-height:52px;">
+                        <div style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                            01
+                        </div>
+                        <strong class="ms-2" style="color:#202b68;">Navbar</strong>
+                    </div>
+
+                    <div class="processs d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3"
+                        style="background:#eef3fc; min-height:52px;">
+                        <div style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                            02
+                        </div>
+                        <strong class="ms-2" style="color:#202b68;">Hero Section</strong>
+                        <small class="ms-sm-auto" style="color: #758098;">with animation video</small>
+                    </div>
+
+                    <div class="processs d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3"
+                        style="background:#eef3fc; min-height:52px;">
+                        <div style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                            03
+                        </div>
+                        <strong class="ms-2" style="color:#202b68;">About Us</strong>
+                    </div>
+
+                    <div class="processs d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3"
+                        style="background:#eef3fc; min-height:52px;">
+                        <div style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                            04
+                        </div>
+                        <strong class="ms-2" style="color:#202b68;">360° View</strong>
+                        <small class="ms-sm-auto" style="color: #758098;">Animation / Production team</small>
+                    </div>
+
+                    <div class="processs d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3"
+                        style="background:#eef3fc; min-height:52px;">
+                        <div style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                            05
+                        </div>
+                        <strong class="ms-2" style="color:#202b68;">5 Products Section</strong>
+                    </div>
+                </div>
+
+                <div class="col-auto d-none d-md-flex align-items-center justify-content-center px-1">
+                    <div style="height:300px; border-left:2px dashed #cadcfc;"></div>
+                </div>
+
+                <div class="col-12 col-md ps-md-4 px-0">
+                    <div class="processs d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3"
+                        style="background:#fff7e6; min-height:52px;">
+                        <div style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                            06
+                        </div>
+                        <strong class="ms-2" style="color:#202b68;">Video Clip 01</strong>
+                        <small class="ms-sm-auto" style="color: #758098;">Animation / Production team</small>
+                    </div>
+
+                    <div class="processs d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3"
+                        style="background:#fff7e6; min-height:52px;">
+                        <div style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                            07
+                        </div>
+                        <strong class="ms-2" style="color:#202b68;">Section from Other Pages</strong>
+                        <small class="ms-sm-auto" style="color: #758098;">varies by existing website</small>
+                    </div>
+
+                    <div class="processs d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3"
+                        style="background:#fff7e6; min-height:52px;">
+                        <div style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                            08
+                        </div>
+                        <strong class="ms-2" style="color:#202b68;">Video Clip 02</strong>
+                        <small class="ms-sm-auto" style="color: #758098;">varies by existing website</small>
+                    </div>
+
+                    <div class="processs d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3"
+                        style="background:#fff7e6; min-height:52px;">
+                        <div style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                            09
+                        </div>
+                        <strong class="ms-2" style="color:#202b68;">News / Blog</strong>
+                    </div>
+
+                    <div class="processs d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3"
+                        style="background:#fff7e6; min-height:52px;">
+                        <div style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                            10
+                        </div>
+                        <strong class="ms-2" style="color:#202b68;">Footer</strong>
+                    </div>
+                </div>
+
+                <div class="col-12 text-end mt-2 px-0">
+                    <span style="color: #758098; font-size: 13px;">05</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .step03-slide {
+        min-height: auto !important;
+        padding: 32px 24px !important;
+    }
+
+    .step03-lead {
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .step03-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .step03-lead {
+        font-size: 14.5px !important;
+    }
+}
+</style>
+
+
+
+
+
+                    <!--slide 6-->
+                     <!--step 6-->
+                   <div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-2 rounded-5 step04-slide"
+        style="height:auto; min-height:600px; width:100%; padding:30px 35px; background-color:#202b68;">
+
+        <div class="overview mb-3">
+            <span class="label" style="color:#e69a00; font-size:15px; font-weight:700;">
+                STEP 04
+            </span>
+
+            <h2 class="step04-title"
+                style="color:#ffffff; font-family:Poppins,sans-serif; font-size:36px; font-weight:bold; margin-top:10px;">
+                Figma Design Process
+            </h2>
+
+            <div class="row align-items-center">
+                <div class="col-12 col-lg-10">
+                    <p class="step04-lead"
+                        style="color:#ffffff; font-size:19px; line-height:1.6; margin-bottom:20px;">
+                        The Step 03 structure is built directly in Figma, guided by a Design Thinking approach.
+                    </p>
+                </div>
+            </div>
+
+            <div class="container-fluid px-0 my-3">
+                <div class="d-flex align-items-center justify-content-between gap-2 flex-nowrap step04-row">
+
+                    <!-- Card 1 -->
+                    <div class="card border-0 d-flex flex-column align-items-center justify-content-center text-center"
+                        style="flex:1; min-width:0; min-height:220px; height:auto; background:#edf3fc; border-radius:12px; padding:20px 8px;">
+                        <div class="number mx-auto mb-3"
+                            style="width:60px; height:60px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; border-left:5px solid #e69a00; flex-shrink:0;">
+                            01
+                        </div>
+                        <h3 style="color:#202b68; font-size:22px; font-weight:700; margin:0; word-break:break-word;">
+                            Empathize
+                        </h3>
+                    </div>
+
+                    <div class="step-arrow" style="color:#e69a00; font-size:20px; flex-shrink:0;">
+                        <i class="fa-solid fa-right-long"></i>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="card border-0 d-flex flex-column align-items-center justify-content-center text-center"
+                        style="flex:1; min-width:0; min-height:220px; height:auto; background:#edf3fc; border-radius:12px; padding:20px 8px;">
+                        <div class="number mx-auto mb-3"
+                            style="width:60px; height:60px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; border-left:5px solid #e69a00; flex-shrink:0;">
+                            02
+                        </div>
+                        <h3 style="color:#202b68; font-size:22px; font-weight:700; margin:0; word-break:break-word;">
+                            Define
+                        </h3>
+                    </div>
+
+                    <div class="step-arrow" style="color:#e69a00; font-size:20px; flex-shrink:0;">
+                        <i class="fa-solid fa-right-long"></i>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="card border-0 d-flex flex-column align-items-center justify-content-center text-center"
+                        style="flex:1; min-width:0; min-height:220px; height:auto; background:#edf3fc; border-radius:12px; padding:20px 8px;">
+                        <div class="number mx-auto mb-3"
+                            style="width:60px; height:60px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; border-left:5px solid #e69a00; flex-shrink:0;">
+                            03
+                        </div>
+                        <h3 style="color:#202b68; font-size:22px; font-weight:700; margin:0; word-break:break-word;">
+                            Ideate
+                        </h3>
+                    </div>
+
+                    <div class="step-arrow" style="color:#e69a00; font-size:20px; flex-shrink:0;">
+                        <i class="fa-solid fa-right-long"></i>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="card border-0 d-flex flex-column align-items-center justify-content-center text-center"
+                        style="flex:1; min-width:0; min-height:220px; height:auto; background:#edf3fc; border-radius:12px; padding:20px 8px;">
+                        <div class="number mx-auto mb-3"
+                            style="width:60px; height:60px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; border-left:5px solid #e69a00; flex-shrink:0;">
+                            05
+                        </div>
+                        <h3 style="color:#202b68; font-size:22px; font-weight:700; margin:0; word-break:break-word;">
+                            Prototype
+                        </h3>
+                    </div>
+
+                    <div class="step-arrow" style="color:#e69a00; font-size:20px; flex-shrink:0;">
+                        <i class="fa-solid fa-right-long"></i>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="card border-0 d-flex flex-column align-items-center justify-content-center text-center"
+                        style="flex:1; min-width:0; min-height:220px; height:auto; background:#edf3fc; border-radius:12px; padding:20px 8px;">
+                        <div class="number mx-auto mb-3"
+                            style="width:60px; height:60px; background:#202b68; color:white; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:19px; font-weight:700; border-left:5px solid #e69a00; flex-shrink:0;">
+                            06
+                        </div>
+                        <h3 style="color:#202b68; font-size:22px; font-weight:700; margin:0; word-break:break-word;">
+                            Test
+                        </h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <p style="color:#ffffff; font-size:12px; line-height:1.6; margin-top:15px; margin-bottom:5px;">
+                Detailed on the following slides →
+            </p>
+
+            <p style="color:#ffffff; font-size:12px; text-align:end; margin:0;">
+                06
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 1199.98px) {
+    .step04-slide .step04-row {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 12px !important;
+    }
+
+    .step04-slide .card {
+        flex: 0 1 calc(33.333% - 28px) !important;
+        min-width: 150px !important;
+        min-height: 185px !important;
+    }
+
+    .step04-slide .card h3 {
+        font-size: 18px !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .step04-slide {
+        min-height: auto !important;
+        padding: 24px 20px !important;
+    }
+
+    .step04-title {
+        font-size: 28px !important;
+    }
+
+    .step04-lead {
+        font-size: 16px !important;
+    }
+
+    .step04-slide .card {
+        flex: 0 1 calc(50% - 28px) !important;
+        min-width: 140px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .step04-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .step04-title {
+        font-size: 22px !important;
+    }
+
+    .step04-lead {
+        font-size: 14.5px !important;
+    }
+
+    .step04-slide .step04-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .step04-slide .card {
+        flex: none !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        min-height: 145px !important;
+    }
+
+    .step04-slide .step-arrow {
+        align-self: center;
+        transform: rotate(90deg);
+        margin: 2px 0;
+    }
+}
+</style>
+
+
+                    <!--slide 7-->
+                     <!-- slide 7-->
+
+
+                    <div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 step04-phases-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Heading -->
+        <div class="overview mb-4">
+            <span class="label" style="color:#e69a00; font-size:15px; font-weight:700;">
+                STEP 04 — FIGMA DESIGN PROCESS
+            </span>
+
+            <h2
+                style="color:#202b68; font-family:Poppins,serif; font-size:clamp(22px, 3vw, 32px); font-weight:bold; margin-top:8px;">
+                Empathize &amp; Define
+            </h2>
+        </div>
+
+        <!-- Description -->
+        <div class="row cap-4 g-3 mx-0">
+            <div class="col-12 col-md-6 px-0 pe-md-2">
+                <div class="phase-card" style="height:100%; min-height:270px; background:#eef3fc;
+                    border-radius:15px; padding:25px;
+                    border-top:5px solid #202b68;">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span style="font-size:13px; font-weight:700;
+                            color:#758098; letter-spacing:1px;">
+                            PHASE 01
+                        </span>
+
+                        <span style="width:42px; height:42px; border-radius:50%;
+                            background:#202b68; color:white;
+                            display:flex; align-items:center;
+                            justify-content:center; font-weight:700; flex-shrink:0;">
+                            01
+                        </span>
+                    </div>
+
+                    <h5 style="color:#202b68; font-weight:700; margin-bottom:15px;">
+                        Empathize
+                    </h5>
+
+                    <p style="font-size:14px; color:#758098; margin-bottom:15px;">
+                        Understand the website, audience, and project requirements.
+                    </p>
+
+                    <ul style="color:#202b68; font-size:14px;
+                        line-height:1.8; padding-left:20px; margin-bottom:0;">
+                        <li>Study the existing website, product, and
+                            animation script gathered in Steps 02–03.</li>
+                        <li>Understand expo audience expectations,
+                            brand tone, and the story the animation team
+                            is telling.</li>
+                        <li>Note which sections rely on production assets
+                            (360° and video clips) vs. standard content.</li>
+                    </ul>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 px-0 ps-md-2">
+                <div class="phase-card" style="height:100%; min-height:270px; background:#ffedc1;
+                    border-radius:15px; padding:25px;
+                    border-top:5px solid #e69a00;">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span style="font-size:13px; font-weight:700;
+                            color:#ffa600; letter-spacing:1px;">
+                            PHASE 02
+                        </span>
+
+                        <span style="width:42px; height:42px; border-radius:50%;
+                            background:#e69a00; color:white;
+                            display:flex; align-items:center;
+                            justify-content:center; font-weight:700; flex-shrink:0;">
+                            02
+                        </span>
+                    </div>
+
+                    <h5 style="color:#202b68; font-weight:700; margin-bottom:15px;">
+                        Define
+                    </h5>
+
+                    <p style="font-size:14px; color:#758098; margin-bottom:15px;">
+                        Understand the website structure, define section goals, and identify the
+                        required content and assets.
+                    </p>
+
+                    <ul style="color:#202b68; font-size:14px;
+                        line-height:1.8; padding-left:20px; margin-bottom:0;">
+                        <li>Lock the landing page structure identified in
+                            Step 03 — Navbar through Footer.</li>
+                        <li>Set goals for each section: what it must
+                            communicate and which asset feeds it.
+                        </li>
+                        <li>The sections’ details will change based on the
+                            existing website.
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="text-end container-fluid px-0 mt-3">
+            <span style="color:#758098; font-size:13px; margin-top:3px">07</span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .step04-phases-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .step04-phases-slide .phase-card {
+        min-height: auto !important;
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .step04-phases-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .step04-phases-slide .phase-card {
+        padding: 16px !important;
+    }
+
+    .step04-phases-slide ul {
+        line-height: 1.6 !important;
+        font-size: 13.5px !important;
+    }
+}
+</style>
+
+
+                    <!--slide 8-->
+                   <div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 step04-ideate-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Heading -->
+        <div class="overview mb-4">
+            <span class="label" style="color:#e69a00; font-size:15px; font-weight:700;">
+                STEP 04 — FIGMA DESIGN PROCESS
+            </span>
+
+            <h2
+                style="color:#202b68; font-family:Poppins,serif; font-size:clamp(22px, 3vw, 32px); font-weight:bold; margin-top:8px;">
+                Ideate &amp; Design
+            </h2>
+        </div>
+
+        <!-- Description -->
+        <div class="row cap-4 g-3 mx-0">
+            <div class="col-12 col-md-6 px-0 pe-md-2">
+                <div class="phase-card" style="height:100%; min-height:270px; background:#eef3fc;
+                    border-radius:15px; padding:25px;
+                    border-top:5px solid #202b68;">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span style="font-size:13px; font-weight:700;
+                            color:#758098; letter-spacing:1px;">
+                            PHASE 03
+                        </span>
+
+                        <span style="width:42px; height:42px; border-radius:50%;
+                            background:#202b68; color:white;
+                            display:flex; align-items:center;
+                            justify-content:center; font-weight:700; flex-shrink:0;">
+                            03
+                        </span>
+                    </div>
+
+                    <h5 style="color:#202b68; font-weight:700; margin-bottom:15px;">
+                        Ideate
+                    </h5>
+
+                    <p style="font-size:14px; color:#758098; margin-bottom:15px;">
+                        Explore creative layout ideas, visual arrangements, and alternative section
+                        designs to establish an engaging page structure.
+                    </p>
+
+                    <ul style="color:#202b68; font-size:14px;
+                        line-height:1.8; padding-left:20px; margin-bottom:0;">
+                        <li>Explore layout options for the Hero, Products,
+                            and video-driven sections.
+                        </li>
+                        <li>Brainstorm how the 360° view and video clips
+                            sit visually within the page flow.</li>
+                        <li>Sketch quick alternatives for sections that vary
+                            by source website.
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 px-0 ps-md-2">
+                <div class="phase-card" style="height:100%; min-height:270px; background:#ffedc1;
+                    border-radius:15px; padding:25px;
+                    border-top:5px solid #e69a00;">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span style="font-size:13px; font-weight:700;
+                            color:#ffa600; letter-spacing:1px;">
+                            PHASE 04
+                        </span>
+
+                        <span style="width:42px; height:42px; border-radius:50%;
+                            background:#e69a00; color:white;
+                            display:flex; align-items:center;
+                            justify-content:center; font-weight:700; flex-shrink:0;">
+                            04
+                        </span>
+                    </div>
+
+                    <h5 style="color:#202b68; font-weight:700; margin-bottom:15px;">
+                        Design
+                    </h5>
+
+                    <p style="font-size:14px; color:#758098; margin-bottom:15px;">
+                        Create high-fidelity Figma designs with brand styling, typography, imagery,
+                        and media assets.
+                    </p>
+
+                    <ul style="color:#202b68; font-size:14px;
+                        line-height:1.8; padding-left:20px; margin-bottom:0;">
+                        <li>Build the high-fidelity mockup directly in
+                            Figma, following the Step 03 order.</li>
+                        <li>Apply brand styling, imagery, color theory,
+                            typography and copy across every section.
+                        </li>
+                        <li>Place placeholders for animation-team assets
+                            (360°, Video Clips 01 &amp; 02).
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="text-end container-fluid px-0 mt-3">
+            <span style="color:#758098; font-size:13px; margin-top:3px">08</span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .step04-ideate-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .step04-ideate-slide .phase-card {
+        min-height: auto !important;
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .step04-ideate-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .step04-ideate-slide .phase-card {
+        padding: 16px !important;
+    }
+
+    .step04-ideate-slide ul {
+        line-height: 1.6 !important;
+        font-size: 13.5px !important;
+    }
+}
+</style>
+
+                    <!--slide 9-->
+ <!--slide 9-->
+                    <div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 step04-prototype-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Heading -->
+        <div class="overview mb-4">
+            <span class="label" style="color:#e69a00; font-size:15px; font-weight:700;">
+                STEP 04 — FIGMA DESIGN PROCESS
+            </span>
+
+            <h2
+                style="color:#202b68; font-family:Poppins,serif; font-size:clamp(22px, 3vw, 32px); font-weight:bold; margin-top:8px;">
+                Prototype &amp; Test
+            </h2>
+        </div>
+
+        <div class="row cap-4 g-3 mx-0">
+            <div class="col-12 col-md-6 px-0 pe-md-2">
+                <div class="card-one phase-card" style="height:100%; min-height:270px; background:#eef3fc;
+                    border-radius:15px; padding:25px;
+                    border-top:5px solid #202b68;">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span style="font-size:13px; font-weight:700;
+                            color:#758098; letter-spacing:1px;">
+                            PHASE 05
+                        </span>
+
+                        <span style="width:42px; height:42px; border-radius:50%;
+                            background:#202b68; color:white;
+                            display:flex; align-items:center;
+                            justify-content:center; font-weight:700; flex-shrink:0;">
+                            05
+                        </span>
+                    </div>
+
+                    <h5 style="color:#202b68; font-weight:700; margin-bottom:15px;">
+                        Prototype
+                    </h5>
+
+                    <p style="font-size:14px; color:#758098; margin-bottom:15px;">
+                        Explore creative layout ideas, visual arrangements, and alternative section
+                        designs to establish an engaging page structure.
+                    </p>
+
+                    <ul style="color:#202b68; font-size:14px;
+                        line-height:1.8; padding-left:20px; margin-bottom:0;">
+                        <li>Link the Figma frames into an interactive,
+                            clickable prototype.
+                        </li>
+                        <li>Simulate scroll behavior and embedded video
+                            / 360° interaction points.
+                        </li>
+                        <li>Preview navbar links and in-page navigation.
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 px-0 ps-md-2">
+                <div class="phase-card" style="height:100%; min-height:270px; background:#ffedc1;
+                    border-radius:15px; padding:25px;
+                    border-top:5px solid #e69a00;">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span style="font-size:13px; font-weight:700;
+                            color:#ffa600; letter-spacing:1px;">
+                            PHASE 06
+                        </span>
+
+                        <span style="width:42px; height:42px; border-radius:50%;
+                            background:#e69a00; color:white;
+                            display:flex; align-items:center;
+                            justify-content:center; font-weight:700; flex-shrink:0;">
+                            06
+                        </span>
+                    </div>
+
+                    <h5 style="color:#202b68; font-weight:700; margin-bottom:15px;">
+                        Test
+                    </h5>
+
+                    <p style="font-size:14px; color:#758098; margin-bottom:15px;">
+                        Create high-fidelity Figma designs with brand styling, typography, imagery,
+                        and media assets.
+                    </p>
+
+                    <ul style="color:#202b68; font-size:14px;
+                        line-height:1.8; padding-left:20px; margin-bottom:0;">
+                        <li>Walk through the prototype internally against
+                            the Step 03 checklist.</li>
+                        <li>Meet Client’s/website needs and confirm
+                            animation assets are correctly placed.
+                        </li>
+                        <li>Iterate the Figma design until it is ready for QC
+                            or Self analysis by designers.
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="text-end container-fluid px-0 mt-3">
+            <span style="color:#758098; font-size:13px; margin-top:3px">09</span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .step04-prototype-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .step04-prototype-slide .phase-card {
+        min-height: auto !important;
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .step04-prototype-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .step04-prototype-slide .phase-card {
+        padding: 16px !important;
+    }
+
+    .step04-prototype-slide ul {
+        line-height: 1.6 !important;
+        font-size: 13.5px !important;
+    }
+}
+</style>
+
+                    <!--slide 10-->
+                     <!--step 10-->
+            <div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 step05-slide"
+        style="height:auto; min-height:600px; width:100%; padding: 30px 40px; background-color: white;">
+
+        <div class="overview mb-4">
+            <span class="label" style="color: #e69a00; font-size: 15px; font-weight: 700;">
+                STEP 05
+            </span>
+
+            <h2 class="step05-title" style="color: #202b68; font-family: Poppins, serif; font-size: clamp(22px, 3vw, 32px); font-weight: bold; margin-top: 8px;">
+                Quality Check &amp; Development Handoff
+            </h2>
+
+            <p class="step05-lead" style="color: #202b68; font-size: 19px; line-height: 1.6; margin-bottom: 20px;">
+                Once the Figma design is finalized, it goes through a quality check before being submitted to the Development team for build.
+            </p>
+        </div>
+
+        <!-- list & handoff cards -->
+        <div class="row align-items-center g-4 mx-0">
+            <div class="col-12 col-lg-5 px-0 pe-lg-3">
+                <!-- 1 -->
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <button type="button" class="check-btn flex-shrink-0">
+                        <i class="fa-solid fa-check-double" style="color: white; font-size: 18px;"></i>
+                    </button>
+                    <p class="step05-check-text" style="color: #202b68; font-size: 18px; font-weight: 600; margin: 0; line-height: 1.4;">
+                        Content accuracy
+                    </p>
+                </div>
+
+                <!-- 2 -->
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <button type="button" class="check-btn flex-shrink-0">
+                        <i class="fa-solid fa-check-double" style="color: white; font-size: 18px;"></i>
+                    </button>
+                    <p class="step05-check-text" style="color: #202b68; font-size: 18px; font-weight: 600; margin: 0; line-height: 1.4;">
+                        Visual &amp; brand consistency
+                    </p>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <button type="button" class="check-btn flex-shrink-0">
+                        <i class="fa-solid fa-check-double" style="color: white; font-size: 18px;"></i>
+                    </button>
+                    <p class="step05-check-text" style="color: #202b68; font-size: 18px; font-weight: 600; margin: 0; line-height: 1.4;">
+                        Animation asset placement
+                    </p>
+                </div>
+
+                <!-- Point 4 -->
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <button type="button" class="check-btn flex-shrink-0">
+                        <i class="fa-solid fa-check-double" style="color: white; font-size: 18px;"></i>
+                    </button>
+                    <p class="step05-check-text" style="color: #202b68; font-size: 18px; font-weight: 600; margin: 0; line-height: 1.4;">
+                        Section order matches Step 03 (some sections and designs change according to websites).
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-7 px-0 ps-lg-2">
+                <div class="row align-items-stretch g-3 mx-0 step05-flow">
+                    <div class="col-12 col-sm d-flex">
+                        <div class="process-card w-100"
+                            style="min-height: 145px; height: auto; background-color: #edf3fc; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px 10px; color: #202b68; font-size: 16px; font-weight: 700; box-shadow: 0 3px 7px rgba(0,0,0,0.10); border-top: 5px solid #202b68;">
+                            Figma Design<br>(QC Passed)
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-auto d-flex align-items-center justify-content-center px-1 step-arrow">
+                        <i class="fa-solid fa-right-long" style="color: #e69a00; font-size: 22px;"></i>
+                    </div>
+
+                    <div class="col-12 col-sm d-flex">
+                        <div class="process-card w-100"
+                            style="min-height: 145px; height: auto; background-color: #cadcfc; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px 10px; color: #202b68; font-size: 16px; font-weight: 700; box-shadow: 0 3px 7px rgba(0,0,0,0.10); border-top: 5px solid #e69a00;">
+                            Submitted to<br>Development Team
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="step05-note" style="color:#141cab; font-size:15px; line-height:1.6; margin-top:20px; margin-bottom:5px; font-weight:bold;">
+            Note: Once the website is live and animations are done, dummy videos on the live website are replaced with original videos.
+        </p>
+
+        <div class="text-end mt-3">
+            <span style="color: #758098; font-size: 14px;">10</span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .step05-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .step05-lead {
+        font-size: 16px !important;
+    }
+
+    .step05-check-text {
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .step05-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .step05-lead {
+        font-size: 14.5px !important;
+    }
+
+    .step05-check-text {
+        font-size: 14.5px !important;
+    }
+
+    .step05-slide .process-card {
+        min-height: 105px !important;
+    }
+
+    .step05-slide .step-arrow i {
+        transform: rotate(90deg);
+        margin: 4px 0;
+    }
+
+    .step05-note {
+        font-size: 13.5px !important;
+    }
+}
+</style>
+
+        <!--slide 11-->
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 process-summary-slide"
+        style="height:auto; min-height:600px; width:100%; padding: 60px 65px; background-color: #202b68;">
+
+        <div class="overview mb-3">
+            <span class="label" style="color: #e69a00; font-size: 15px; font-weight: 700;">
+                PROCESS SUMMARY
+            </span>
+
+            <h2 class="summary-title"
+                style="color: #ffffff; font-family: Poppins , serif; font-size: clamp(22px, 3vw, 32px); font-weight: bold; margin-top: 8px;">
+                Expo to Development, End to End
+            </h2>
+        </div>
+
+        <div class="mt-4 summary-list-wrap" style="width: 70%; max-width: 100%;">
+            <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded-3 process"
+                style="background:#eef3fc; min-height:60px;">
+                <div class="flex-shrink-0"
+                    style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    01
+                </div>
+                <strong class="summary-item-text" style="color:#202b68; font-size: 19px; line-height: 1.4;">
+                    Shortlist confirmed &amp; Digital Marketing team updated in sheet
+                </strong>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded-3 process"
+                style="background:#eef3fc; min-height:60px;">
+                <div class="flex-shrink-0"
+                    style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    02
+                </div>
+                <strong class="summary-item-text" style="color:#202b68; font-size: 19px; line-height: 1.4;">
+                    Mockup created from product + Animation team's script
+                </strong>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded-3 process"
+                style="background:#eef3fc; min-height:60px;">
+                <div class="flex-shrink-0"
+                    style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    03
+                </div>
+                <strong class="summary-item-text" style="color:#202b68; font-size: 19px; line-height: 1.4;">
+                    Existing website analyzed to define the 10-section landing page structure
+                </strong>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded-3 process"
+                style="background:#eef3fc; min-height:60px;">
+                <div class="flex-shrink-0"
+                    style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    04
+                </div>
+                <strong class="summary-item-text" style="color:#202b68; font-size: 19px; line-height: 1.4;">
+                    Figma design built via Empathize → Define → Ideate → Design → Prototype → Test.
+                </strong>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded-3 process"
+                style="background:#eef3fc; min-height:60px;">
+                <div class="flex-shrink-0"
+                    style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    05
+                </div>
+                <strong class="summary-item-text" style="color:#202b68; font-size: 19px; line-height: 1.4;">
+                    QC completed and design submitted to the Development team
+                </strong>
+            </div>
+        </div>
+
+        <div class="text-end mt-3">
+            <span style="color: #758098; font-size: 13px;">11</span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 1199.98px) {
+    .process-summary-slide .summary-list-wrap {
+        width: 85% !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .process-summary-slide {
+        min-height: auto !important;
+        padding: 32px 24px !important;
+    }
+
+    .process-summary-slide .summary-list-wrap {
+        width: 100% !important;
+    }
+
+    .process-summary-slide .summary-item-text {
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .process-summary-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .process-summary-slide .summary-item-text {
+        font-size: 14.5px !important;
+    }
+
+    .process-summary-slide .process {
+        padding: 10px !important;
+        min-height: 52px !important;
+    }
+}
+</style>
+                
+
+                </div>
+            </div>
+
+            <!-- PREVIOUS AND NEXT BUTTONS BELOW SLIDER -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <button class="slide-nav-btn" type="button" data-bs-target="#carouselExampleContent" data-bs-slide="prev">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button class="slide-nav-btn" type="button" data-bs-target="#carouselExampleContent" data-bs-slide="next">
+                    Next <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sidebar = document.getElementById('categorySidebar');
+        const toggleBtn = document.getElementById('sidebarToggleBtn');
+
+        toggleBtn.addEventListener('click', function () {
+            const isExpanded = sidebar.classList.toggle('expanded');
+            toggleBtn.setAttribute('aria-expanded', isExpanded);
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+ 
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document Process</title>
+
+ 
+
+ 
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+   
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+   
+
+    <link rel="stylesheet" href="./style.css">
+
+ 
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+
+ 
+
+  <style>
+      
+
+        .menu-toggle {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #202b68;
+            border: none;
+            color: #fff;
+        }
+
+        .menu-toggle:hover,
+        .menu-toggle:focus {
+            background: #141cab;
+            color: #fff;
+        }
+
+        .page-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 18px;
+            width: 100%;
+        }
+
+
+        .category-sidebar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 0 0 80px;
+            width: 80px;
+            min-width: 80px;
+            min-height: calc(100vh - 36px);
+            height: auto;
+            padding: 20px 10px;
+            background: #D6E6F5;
+            border-radius: 30px;
+            position: relative;
+            top: auto;
+            left: auto;
+            z-index: 1;
+            overflow-x: hidden;
+            overflow-y: auto;
+            box-shadow: 5px 0 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .category-sidebar .logo-section {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .category-sidebar .logo {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .category-sidebar .logo-expanded {
+            display: none;
+        }
+
+        /* Hide text & dropdowns when collapsed */
+        .category-sidebar:not(.expanded) .logo-divider,
+        .category-sidebar:not(.expanded) .category-heading,
+        .category-sidebar:not(.expanded) .category-title,
+        .category-sidebar:not(.expanded) .accordion-header > button,
+        .category-sidebar:not(.expanded) .accordion-collapse,
+        .category-sidebar:not(.expanded) .sidebar-note > div {
+            display: none !important;
+        }
+
+        /* Center icons inside rounded square shapes when collapsed */
+        .category-sidebar:not(.expanded) .accordion {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .category-sidebar:not(.expanded) .accordion-item {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 0;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-sidebar:not(.expanded) .accordion-header {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-sidebar:not(.expanded) .accordion-header > a.accordion-button {
+            width: 100%;
+            height: 100%;
+            padding: 0 ;
+            margin: 0 ;
+            display: flex ;
+            align-items: center ;
+            justify-content: center ;
+            background: transparent ;
+            box-shadow: none;
+            color: #202b68;
+        }
+
+        .category-sidebar:not(.expanded) .category-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-size: 20px;
+            line-height: 1;
+            margin: 0 ;
+        }
+
+        .category-sidebar:not(.expanded) .sidebar-note {
+            width: 46px;
+            height: 46px;
+            padding: 0 !important;
+            border-radius: 50%;
+            background: #202b68;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-sidebar:not(.expanded) .sidebar-note i {
+            margin: 0 !important;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+       
+        .category-sidebar.expanded {
+            align-items: stretch;
+            flex: 0 0 350px;
+            width: 300px;
+            min-width: 400px;
+            padding: 18px 14px;
+            border-radius: 16px;
+        }
+
+        .category-sidebar.expanded .logo-collapsed {
+            display: none;
+        }
+
+        .category-sidebar.expanded .logo-expanded {
+            display: block;
+            width: auto;
+            max-width: 180px;
+            height: auto;
+        }
+
+        .category-heading {
+            color: #202b68;
+            padding: 8px 10px 18px;
+        }
+
+        .category-heading h5 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .category-sidebar .accordion-item {
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 0;
+            border-radius: 9px;
+        }
+
+        .category-sidebar .accordion-button::after {
+            display: none;
+        }
+
+        .category-sidebar .accordion-button:not(.collapsed) {
+            color: #202b68;
+            background: #ffffff;
+        }
+
+        .category-sidebar .accordion-body {
+            background: #ffffff;
+        }
+
+        .category-links {
+            margin: 0;
+            padding-left: 20px;
+            color: #000000;
+            line-height: 2.2;
+        }
+
+        .category-links a {
+            text-decoration: none;
+            color: #404b68;
+            display: block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            margin-bottom: 15px;
+        }
+
+        .category-links a:hover {
+            color: #fffefe;
+            background-color: #0464f5;
+            padding-left: 50px;
+        }
+
+        .slide-content {
+            flex: 1 1 0;
+            min-width: 0;
+            width: 100%;
+        }
+
+        /* Navbar top-bar rounded corners */
+        .slide-content > .navbar {
+            border-radius: 20px ;
+            min-height: 68px;
+        }
+
+        #carouselExampleContent {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .carousel-inner {
+            overflow: hidden;
+        }
+
+        .carousel-item>div {
+            max-width: 100%;
+        }
+
+        
+        .slide-nav-btn {
+            background-color: #202b68;
+            color: #ffffff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.2s ease-in-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 20px;
+            margin-right: 20px;
+            
+        }
+
+        .slide-nav-btn:hover {
+            background-color: #141cab;
+            color: #ffffff;
+        }
+
+        @media (max-width: 767.98px) {
+            .page-layout {
+                display: block;
+                padding: 10px;
+            }
+
+            .category-sidebar,
+            .category-sidebar.expanded {
+                width: 100%;
+                min-width: 100%;
+                min-height: auto;
+                margin-bottom: 15px;
+            }
+
+            
+        }
+
+
+
+        
+    </style>
+
+</head>
+
+ 
+
+<body>
+
+ 
+
+    <div class="page-layout" id="pageLayout">
+ <aside class="category-sidebar" id="categorySidebar">
+            <div class="logo-section">
+                <img src="./Blue T Symbol with Red Globe.png" alt="TCP Logo" class="logo logo-collapsed" style="height: 80px;">
+                <img src="./TCP LOGO 8.png" alt="TCP Expanded Logo" class="logo logo-expanded">
+            </div>
+            
+            <div class="logo-divider"></div>
+
+            <div class="category-heading">
+                <h5>PHOTOSHOP : </h5>
+            </div>
+
+            <div class="accordion" id="categoryAccordion">
+
+                <!-- UI/UX DESIGN -->
+               <div class="accordion-item">
+                    <h2 class="accordion-header d-flex align-items-center">
+                        <a href="indexs.html" class="accordion-button collapsed text-decoration-none">
+                            <span class="category-icon"><i class="fa-solid fa-pen-ruler"></i></span>
+                            <span class="category-title ms-2 text-nowrap">Expo Designs</span>
+                        </a>
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#uiuxMenu">
+                            <i class="fa-solid fa-caret-down dropdown-icon ms-auto"></i>
+                        </button>
+                    </h2>
+
+                    <div id="uiuxMenu" class="accordion-collapse collapse" data-bs-parent="#categoryAccordion">
+                        <div class="accordion-body">
+                            <ul class="category-links">
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="0">PROCESS DOCUMENTATION</a></li>
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="1">PROCESS OVERVIEW</a></li>
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="2"><strong>STEP 01 -</strong> Expo Shortlisting & Team Update </a></li>
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="3"><strong>STEP 02 - </strong>Mockup Landing Page Creation</a></li>
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="4"><strong>STEP 03 - </strong>Website Analysis & Landing Page Structure</a></li>
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="5"><strong>STEP 04 - </strong>Figma Design Process</a></li>
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="6"><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Empathize & Define</a></li>
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="7"><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Ideate & Design</a></li>
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="8"><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Prototype & Test Test</a></li>
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="9"><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Quality Check & Development Handoff</a></li>
+                                <li><a href="#" data-bs-target="#" data-bs-slide-to="10"><strong>PROCESS SUMMARY - </strong>Expo to Development, End to End</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHOTOSHOP -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header d-flex align-items-center">
+                        <a href="photoshop.html" class="accordion-button collapsed text-decoration-none">
+                            <span class="category-icon"><i class="fa-solid fa-image"></i></span>
+                            <span class="category-title ms-2">PHOTOSHOP</span>
+                        </a>
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#photoshopMenu">
+                            <i class="fa-solid fa-caret-down dropdown-icon ms-auto"></i>
+                        </button>
+                    </h2>
+
+                    <div id="photoshopMenu" class="accordion-collapse collapse" data-bs-parent="#categoryAccordion">
+                        <div class="accordion-body">
+                            <ul class="category-links">
+                                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="0">Documentaion</a></li>
+                            <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="1">Week 1 at a Glance</a></li>
+                            <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="2">What Is Graphic Design?</a></li>
+                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="3">Color Modes & Resolution</a></li>
+                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="4">File Formats</a></li>
+                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="5">Core Design Principles (1 of 2)</a></li>
+                <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="6">Core Design Principles (2 of 2)</a></li>
+             <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="7">The Color Wheel & Harmonies</a></li>
+             <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="8">Brand Colors & Color Psychology</a></li>
+             <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="9">Typefaces & Pairing</a></li>
+             <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="10">Type Mechanics & Hierarchy</a></li>
+              <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="11">Apply What You've Learned</a></li>
+              <li><a href="#carouselExampleContent" data-bs-target="#carouselExampleContent" data-bs-slide-to="12">From Learning to creative practice</a></li>
+
+
+                                                              
+
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="sidebar-note mt-auto pt-3">
+                <i class="fa-solid fa-book-open me-2"></i>
+                <div>
+                    TCP Process Documentation<br>
+                    Select a topic to open its slide.
+                </div>
+            </div>
+        </aside>
+
+ 
+
+        <!-- CATEGORIES SIDEBAR -->
+
+        <aside class="category-sidebar collapse" id="categorySidebar">
+
+            <div class="logo-section">
+
+                <img src="./TCP LOGO 8.png" alt="TCP Logo" class="logo">
+
+            </div>
+
+           
+
+            <div class="logo-divider"></div>
+
+ 
+
+            <div class="category-heading">
+
+                <h5>PHOTOSHOP :</h5>
+
+            </div>
+
+ 
+
+            <div class="accordion" id="categoryAccordion">
+
+ 
+
+                <!-- UI/UX DESIGN -->
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header d-flex align-items-center">
+
+                                                <a href="indexs.html" class="accordion-button collapsed text-decoration-none">
+
+                                                                                <span class="category-icon"><i class="fa-solid fa-pen-ruler"></i></span>
+
+ 
+
+ <span class="category-title ms-2 text-nowrap">Expo Designs</span>
+
+                        </a>
+
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#uiuxMenu">
+
+                           
+
+                            <i class="fa-solid fa-caret-down dropdown-icon ms-auto"></i>
+
+                        </button>
+
+                    </h2>
+
+ 
+
+                    <div id="uiuxMenu" class="accordion-collapse collapse" data-bs-parent="#categoryAccordion">
+
+                        <div class="accordion-body">
+
+                            <ul class="category-links">
+
+                                <li>PROCESS DOCUMENTATION</li>
+
+                                <li>PROCESS OVERVIEW</li>
+
+                                <li><strong>STEP 01 -</strong> Expo Shortlisting & Team Update</li>
+
+                                <li><strong>STEP 02 - </strong>Mockup Landing Page Creation</li>
+
+                                <li><strong>STEP 03 - </strong>Website Analysis & Landing Page Structure</li>
+
+                                <li><strong>STEP 04 - </strong>Figma Design Process</li>
+
+                                <li><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Empathize & Define</li>
+
+                                <li><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Ideate & Design</li>
+
+                                <li><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Prototype & Test</li>
+
+                                <li><strong>STEP 04 - </strong>FIGMA DESIGN PROCESS: Quality Check & Development Handoff</li>
+
+                                <li><strong>PROCESS SUMMARY - </strong>Expo to Development, End to End</li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+ 
+
+                <!-- PHOTOSHOP -->
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header d-flex align-items-center">
+
+                        <a href="photoshop.html" class="accordion-button collapsed text-decoration-none">
+
+                                                        <span class="category-icon"><i class="fa-solid fa-image"></i></span>
+
+                                                                                    <span class="category-title ms-2">PHOTOSHOP</span>
+
+                        </a>
+
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#photoshopMenu">
+
+                            <i class="fa-solid fa-caret-down dropdown-icon ms-auto"></i>
+
+                        </button>
+
+                    </h2>
+
+ 
+
+                    <div id="photoshopMenu" class="accordion-collapse collapse" data-bs-parent="#categoryAccordion">
+
+                        <div class="accordion-body">
+
+                            <ul class="category-links">
+
+                                <li>Week 1 at a Glance
+</li>
+
+                                <li>What Is Graphic Design?
+
+</li>
+
+                                <li> Color Modes & Resolution
+ </li>
+ <li>
+    File Formats
+
+ </li>
+ <li>
+    Core Design Principles (1 of 2)
+
+ </li>
+ <li>
+    Core Design Principles (2 of 2)
+
+ </li>
+<li>
+    The Color Wheel & Harmonies
+
+</li>
+<li>
+    Brand Colors & Color Psychology
+
+</li>
+<li>
+    Typefaces & Pairing
+
+</li>
+<li>
+    Type Mechanics & Hierarchy
+
+</li>
+<li>
+    Apply What You've Learned
+</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+ 
+
+            </div>
+
+ 
+
+            <div class="sidebar-note mt-auto pt-3">
+
+                <i class="fa-solid fa-book-open me-2"></i>
+
+                <div>
+
+                    TCP Process Documentation<br>
+
+                    Select a topic to open its slide.
+
+                </div>
+
+            </div>
+
+        </aside>
+
+ 
+
+        <div class="slide-content" id="slideContent">
+            
+            <!-- NAVBAR  -->
+            <nav class="navbar navbar-light bg-white shadow-sm px-3 mb-4 rounded-pill">
+                <div class="container-fluid d-flex align-items-center">
+                    <div class="vr mx-3 align-self-center" style="height: 45px; width: 2px; opacity: 0.5; background-color: #202b68;"></div>
+
+                    <div class="d-flex flex-column justify-content-center">
+                        <p class="mb-0 fw-bold">Process documentation</p>
+                    </div>
+
+                    <button class="btn menu-toggle rounded-circle ms-auto" type="button" id="sidebarToggleBtn"
+                        aria-controls="categorySidebar" aria-label="Toggle categories" aria-expanded="false">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+ 
+
+            <!-- CAROUSEL SLIDE -->
+
+            <div id="carouselExampleContent" class="carousel slide mx-auto" style="width: 98%;">
+
+               
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div class="slideheading">
+
+                        <h1>PHOTOSHOP</h1>
+
+                        <p>Graphic Design Internship Training Program
+
+</p>
+
+                    </div>
+
+                </div>
+
+ 
+
+                <div class="carousel-inner rounded-5">
+
+ 
+
+                    <!-- SLIDE 1 -->
+
+                   
+
+<div class="carousel-item active" id="carouselExampleContent">
+    <div class="d-flex flex-column justify-content-center bg-subtle-success bg-1 rounded-5 position-relative overflow-hidden week01-cover-slide"
+        style="min-height: 600px; height: auto; width: 100%; padding: 70px; background-color: #141a35;">
+
+        <i class="fa-solid fa-circle cover-circle circle-blue"
+            style="position: absolute; color: #141cab; opacity: 1; z-index: 1; pointer-events: none; font-size: 290px; top: -50px; left: 20px;"></i>
+
+        <i class="fa-solid fa-circle cover-circle circle-coral"
+            style="position: absolute; color: #ff5b61; opacity: 1; z-index: 1; pointer-events: none; font-size: 290px; top: 100px; right: 10px;"></i>
+
+        <div class="content position-relative week01-content"
+            style="margin-bottom: 30px; z-index: 2; max-width: 100%;">
+
+            <span class="section week01-badge"
+                style="display: inline-block; background: #ff5b61; color: white; font-size: 16px; font-weight: 700; padding: 10px 24px;">
+                WEEK 01
+            </span>
+
+            <h1 class="mt-4 week01-title"
+                style="color: white; font-size: clamp(28px, 4vw, 55px); line-height: 1.2; font-weight: 700;">
+                Design Fundamentals
+                <br>
+                &amp; Photoshop Foundations
+            </h1>
+
+            <p class="fg-emphasis-secondary mb-4 mt-3 subtitle week01-subtitle"
+                style="color: white; font-size: clamp(16px, 2vw, 20px); line-height: 1.5;">
+                Graphic Design Internship Training Program
+            </p>
+
+            <div class="line mb-4"></div>
+
+            <div class="tag d-flex flex-wrap align-items-center gap-2 week01-tags"
+                style="max-width: 100%;">
+                <span style="color: #d2ddf7;">Introduction to Graphic Design</span>
+                <span class="dot" style="color: #f2a900; font-size: 20px;">•</span>
+                <span style="color: #d2ddf7;">Design Principles</span>
+                <span class="dot" style="color: #f2a900; font-size: 20px;">•</span>
+                <span style="color: #d2ddf7;">Color Theory</span>
+                <span class="dot" style="color: #f2a900; font-size: 20px;">•</span>
+                <span style="color: #d2ddf7;">Typography</span>
+                <span class="dot" style="color: #f2a900; font-size: 20px;">•</span>
+                <span style="color: #d2ddf7;">Capstone Project</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .week01-cover-slide {
+        min-height: 480px !important;
+        padding: 45px 32px !important;
+    }
+
+    .week01-cover-slide .circle-blue {
+        font-size: 190px !important;
+        top: -35px !important;
+        left: 10px !important;
+    }
+
+    .week01-cover-slide .circle-coral {
+        font-size: 190px !important;
+        top: 60px !important;
+        right: -15px !important;
+    }
+
+    .week01-subtitle {
+        font-size: 17px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .week01-cover-slide {
+        min-height: auto !important;
+        padding: 28px 18px !important;
+        border-radius: 20px !important;
+    }
+
+    .week01-content {
+        margin-bottom: 12px !important;
+    }
+
+    .week01-badge {
+        font-size: 13px !important;
+        padding: 7px 16px !important;
+    }
+
+    .week01-title {
+        font-size: 26px !important;
+        margin-top: 14px !important;
+    }
+
+    .week01-subtitle {
+        font-size: 15px !important;
+    }
+
+    .week01-tags {
+        font-size: 13px !important;
+        gap: 6px !important;
+    }
+
+    .week01-tags .dot {
+        font-size: 16px !important;
+    }
+
+    .week01-cover-slide .circle-blue {
+        font-size: 130px !important;
+        top: -25px !important;
+        left: -10px !important;
+    }
+
+    .week01-cover-slide .circle-coral {
+        font-size: 130px !important;
+        top: 35px !important;
+        right: -25px !important;
+    }
+}
+</style>
+
+ 
+
+ 
+
+                    <!-- SLIDE 2 -->
+
+                   
+
+ 
+
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-2 rounded-5 week01-agenda-slide"
+        style="height:auto; min-height:600px; width:100%; padding:25px 35px; background-color:#ffffff;">
+
+        <div class="overview mb-2">
+            <span class="section"
+                style="color:#ff5b61; font-size:16px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px;">
+                AGENDA
+            </span>
+
+            <h2 class="agenda-title" style="color:#202b68; font-family:Poppins,serif; font-size:clamp(22px, 3vw, 32px); font-weight:bold; margin-top:8px; margin-bottom:0;">
+                Week 1 at a Glance
+            </h2>
+        </div>
+
+        <div class="container-fluid px-0 my-2">
+            <div class="row g-2 mx-0">
+
+                <!-- LEFT SIDE -->
+                <div class="col-12 col-md-6 px-0 pe-md-1">
+                    <!-- 01 -->
+                    <div class="d-flex align-items-stretch rounded-4 mb-2 overflow-hidden agenda-card"
+                        style="min-height:85px; border:1px solid #141a35;">
+                        <div class="d-flex align-items-center justify-content-center agenda-num"
+                            style="width:65px; color:#141a35; font-size:25px; font-weight:700; flex-shrink:0;">
+                            01
+                        </div>
+                        <div class="p-2 flex-grow-1">
+                            <h5 style="color:#202b68; font-weight:700; font-size:16px; margin-bottom:5px;">
+                                Introduction to Graphic Design
+                            </h5>
+                            <p class="mb-0" style="color:#141a35; font-size:12px; line-height:1.5;">
+                                Core concepts, raster vs. vector, color modes, resolution, file formats
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 02 -->
+                    <div class="d-flex align-items-stretch rounded-4 mb-2 overflow-hidden agenda-card"
+                        style="min-height:85px; border:1px solid #ff5b61;">
+                        <div class="d-flex align-items-center justify-content-center agenda-num"
+                            style="width:65px; color:#ff5b61; font-size:25px; font-weight:700; flex-shrink:0;">
+                            02
+                        </div>
+                        <div class="p-2 flex-grow-1">
+                            <h5 style="color:#202b68; font-weight:700; font-size:16px; margin-bottom:5px;">
+                                Design Principles
+                            </h5>
+                            <p class="mb-0" style="color:#141a35; font-size:12px; line-height:1.5;">
+                                Alignment, balance, contrast, hierarchy, proximity, repetition, white space, scale, consistency
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="col-12 col-md-6 px-0 ps-md-1">
+                    <!-- 03 -->
+                    <div class="d-flex align-items-stretch rounded-4 mb-2 overflow-hidden agenda-card"
+                        style="min-height:85px; border:1px solid #141a35;">
+                        <div class="d-flex align-items-center justify-content-center agenda-num"
+                            style="width:65px; color:#141a35; font-size:25px; font-weight:700; flex-shrink:0;">
+                            03
+                        </div>
+                        <div class="p-2 flex-grow-1">
+                            <h5 style="color:#202b68; font-weight:700; font-size:16px; margin-bottom:5px;">
+                                Color Theory
+                            </h5>
+                            <p class="mb-0" style="color:#141a35; font-size:12px; line-height:1.5;">
+                                Color wheel, harmonies, brand colors, and color psychology
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 04 -->
+                    <div class="d-flex align-items-stretch rounded-4 mb-2 overflow-hidden agenda-card"
+                        style="min-height:85px; border:1px solid #ff5b61;">
+                        <div class="d-flex align-items-center justify-content-center agenda-num"
+                            style="width:65px; color:#ff5b61; font-size:25px; font-weight:700; flex-shrink:0;">
+                            04
+                        </div>
+                        <div class="p-2 flex-grow-1">
+                            <h5 style="color:#202b68; font-weight:700; font-size:16px; margin-bottom:5px;">
+                                Typography
+                            </h5>
+                            <p class="mb-0" style="color:#141a35; font-size:12px; line-height:1.5;">
+                                Serif vs. sans-serif, pairing, weights, kerning, leading, tracking, hierarchy
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CENTER: 05 -->
+                <div class="col-12 col-md-6 mx-auto px-0">
+                    <div class="d-flex align-items-stretch rounded-4 overflow-hidden agenda-card"
+                        style="min-height:85px; border:1px solid #141a35;">
+                        <div class="d-flex align-items-center justify-content-center agenda-num"
+                            style="width:65px; color:#141a35; font-size:25px; font-weight:700; flex-shrink:0;">
+                            05
+                        </div>
+                        <div class="p-2 flex-grow-1">
+                            <h5 style="color:#202b68; font-weight:700; font-size:16px; margin-bottom:5px;">
+                                Capstone Project
+                            </h5>
+                            <p class="mb-0" style="color:#141a35; font-size:12px; line-height:1.5;">
+                                Apply everything: design an event poster and a social media post
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <p style="color:#758098; font-size:11px; line-height:1.5; margin-top:12px; margin-bottom:3px;">
+            PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+        </p>
+
+        <p style="color:#758098; font-size:11px; text-align:end; margin:0;">
+            02
+        </p>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .week01-agenda-slide {
+        min-height: auto !important;
+        padding: 24px 20px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .week01-agenda-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .week01-agenda-slide .agenda-num {
+        width: 50px !important;
+        font-size: 20px !important;
+    }
+
+    .week01-agenda-slide .agenda-card h5 {
+        font-size: 14.5px !important;
+    }
+}
+</style>
+
+ 
+
+ 
+
+<!-- slide 3-->
+
+ <div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 mod01-raster-vector-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Heading -->
+        <div class="overview mb-3">
+            <span class="section mod01-label"
+                style="color:#ff5b61; font-size:18px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px; display:inline-block; margin-top:10px;">
+                MODULE 1 · INTRODUCTION TO GRAPHIC DESIGN
+            </span>
+
+            <h2 class="mod01-title"
+                style="color:#202b68; font-family:Poppins,serif; font-size:clamp(24px, 3vw, 36px); font-weight:bold; margin-top:10px;">
+                What Is Graphic Design?
+            </h2>
+
+            <p class="mod01-lead mt-3" style="color:#141a35; font-size:16px; line-height:1.6;">
+                The craft of communicating ideas visually — combining images, typography, color, and layout to inform, persuade, or engage an audience.
+            </p>
+
+            <h5 style="color:#ff5b61; font-weight:bold; margin-bottom:0;">RASTER vs. VECTOR</h5>
+        </div>
+
+        <!-- Comparison Cards -->
+        <div class="row cap-4 g-3 mx-0">
+            <div class="col-12 col-md-6 px-0 pe-md-2">
+                <div class="mod01-card"
+                    style="height:100%; min-height:270px; background:#eef3fc; border-radius:15px; padding:25px; border-top:5px solid #202b68;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span style="font-size:13px; font-weight:700; color:#758098; letter-spacing:1px;">
+                            PHASE 01
+                        </span>
+                        <span style="width:42px; height:42px; border-radius:50%; background:#202b68; color:white; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">
+                            01
+                        </span>
+                    </div>
+
+                    <h5 style="color:#202b68; font-weight:700; margin-bottom:15px;">
+                        RASTER
+                    </h5>
+
+                    <p style="font-size:14px; color:#758098; margin-bottom:15px;">
+                        Learn how raster images are created using pixels and understand their characteristics, quality, and resolution.
+                    </p>
+
+                    <ul style="color:#202b68; font-size:14px; line-height:1.8; padding-left:20px; margin-bottom:0;">
+                        <li>Made of pixels; resolution-dependent</li>
+                        <li>Best for photographs &amp; rich textures</li>
+                        <li>Loses quality when scaled up</li>
+                        <li>File types: PSD, JPG, PNG, TIFF</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 px-0 ps-md-2">
+                <div class="mod01-card"
+                    style="height:100%; min-height:270px; background:#f7edef; border-radius:15px; padding:25px; border-top:5px solid #ff5b61;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span style="font-size:13px; font-weight:700; color:#ff5b61; letter-spacing:1px;">
+                            PHASE 02
+                        </span>
+                        <span style="width:42px; height:42px; border-radius:50%; background:#ff5b61; color:white; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">
+                            02
+                        </span>
+                    </div>
+
+                    <h5 style="color:#202b68; font-weight:700; margin-bottom:15px;">
+                        VECTOR
+                    </h5>
+
+                    <p style="font-size:14px; color:#758098; margin-bottom:15px;">
+                        Understand the website structure, define section goals, and identify the required content and assets.
+                    </p>
+
+                    <ul style="color:#202b68; font-size:14px; line-height:1.8; padding-left:20px; margin-bottom:0;">
+                        <li>Made of math paths; resolution-independent</li>
+                        <li>Best for logos, icons &amp; illustrations</li>
+                        <li>Best for logos, icons &amp; illustrations</li>
+                        <li>File types: AI, EPS, SVG, PDF</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2" style="margin-top:14px;">
+            <span style="color:#9299aa; font-size:10px; letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#303f80; font-size:12px; font-weight:600;">
+                03
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .mod01-raster-vector-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .mod01-raster-vector-slide .mod01-card {
+        min-height: auto !important;
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mod01-raster-vector-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .mod01-label {
+        font-size: 13px !important;
+    }
+
+    .mod01-lead {
+        font-size: 14px !important;
+    }
+
+    .mod01-raster-vector-slide .mod01-card {
+        padding: 16px !important;
+    }
+
+    .mod01-raster-vector-slide ul {
+        line-height: 1.6 !important;
+        font-size: 13.5px !important;
+    }
+}
+</style>
+
+ 
+
+<!--slide 4-->
+
+ 
+
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 mod01-color-res-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Header -->
+        <div class="mb-2">
+            <span class="section mod01-res-label"
+                style="color:#ff5b61; font-size:18px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px; display:inline-block; margin-top:10px;">
+                MODULE 1 · INTRODUCTION TO GRAPHIC DESIGN
+            </span>
+
+            <h2 class="mod01-res-title"
+                style="color:#303f80; font-family:Poppins,sans-serif; font-size:clamp(24px, 3vw, 34px); font-weight:700; margin:8px 0 0;">
+                Color Modes &amp; Resolution
+            </h2>
+        </div>
+
+        <!-- Color Modes -->
+        <div class="mb-4">
+            <h6 style="color:#303f80; font-size:13px; font-weight:700; margin-bottom:14px;">
+                01. COLOR MODES
+            </h6>
+
+            <div class="row g-3 mx-0">
+                <!-- RGB -->
+                <div class="col-12 col-md-6 px-0 pe-md-2">
+                    <div class="d-flex align-items-center gap-4 color-mode-card"
+                        style="min-height:165px; height:auto; padding:22px 25px; background:#f6f7fb; border-radius:12px;">
+                        <div style="flex-shrink:0;">
+                            <h4 style="color:#303f80; font-size:25px; font-weight:700; margin-bottom:12px;">
+                                RGB
+                            </h4>
+
+                            <div style="position:relative; width:100px; height:90px;">
+                                <span style="position:absolute; width:54px; height:54px; border-radius:50%; background:#ef4444; left:0; top:0;"></span>
+                                <span style="position:absolute; width:54px; height:54px; border-radius:50%; background:#28a745; left:38px; top:0;"></span>
+                                <span style="position:absolute; width:54px; height:54px; border-radius:50%; background:#3273e8; left:19px; top:30px;"></span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p style="color:#303f80; font-size:14px; font-weight:600; margin-bottom:7px;">
+                                Additive Color
+                            </p>
+                            <p style="color:#667085; font-size:12px; line-height:1.7; margin:0;">
+                                Light-based · for screens &amp; digital
+                                <br>
+                                Red, Green, Blue
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CMYK -->
+                <div class="col-12 col-md-6 px-0 ps-md-2">
+                    <div class="d-flex align-items-center gap-4 color-mode-card"
+                        style="min-height:165px; height:auto; padding:22px 25px; background:#303f80; border-radius:12px;">
+                        <div style="flex-shrink:0;">
+                            <h4 style="color:#fff; font-size:25px; font-weight:700; margin-bottom:12px;">
+                                CMYK
+                            </h4>
+
+                            <div style="position:relative; width:100px; height:90px;">
+                                <span style="position:absolute; width:54px; height:54px; border-radius:50%; background:#00B7EB; left:0; top:0;"></span>
+                                <span style="position:absolute; width:54px; height:54px; border-radius:50%; background:#EC0C8D; left:38px; top:0;"></span>
+                                <span style="position:absolute; width:54px; height:54px; border-radius:50%; background:#F9E795; left:19px; top:30px;"></span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p style="color:#fff; font-size:14px; font-weight:600; margin-bottom:7px;">
+                                Subtractive Color
+                            </p>
+                            <p style="color:#e0e4f3; font-size:12px; line-height:1.7; margin:0;">
+                                Ink-based · for print
+                                <br>
+                                Cyan, Magenta, Yellow, blacK
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resolution -->
+        <div class="mb-3">
+            <h6 style="color:#303f80; font-size:13px; font-weight:700; margin-bottom:14px;">
+                02. IMAGE RESOLUTION
+            </h6>
+
+            <div class="row g-3 mx-0">
+                <!-- 72 DPI -->
+                <div class="col-12 col-md-4 px-0 pe-md-2">
+                    <div class="text-center d-flex flex-column justify-content-center dpi-card"
+                        style="padding:22px 12px; min-height:175px; height:auto; background:#f6f7fb; border-radius:12px;">
+                        <h2 style="color:#303f80; font-size:48px; font-weight:700; margin:0;">
+                            72
+                        </h2>
+                        <span style="color:#ff5b61; font-size:20px; font-weight:700; letter-spacing:1px;">
+                            DPI
+                        </span>
+                        <div style="width:30px; height:3px; background:#ff5b61; margin:13px auto;"></div>
+                        <p style="color:#667085; font-size:16px; margin:0;">
+                            Web &amp; screen use
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 150 DPI -->
+                <div class="col-12 col-md-4 px-0 px-md-1">
+                    <div class="text-center d-flex flex-column justify-content-center dpi-card"
+                        style="padding:22px 12px; min-height:175px; height:auto; background:#f6f7fb; border-radius:12px;">
+                        <h2 style="color:#303f80; font-size:48px; font-weight:700; margin:0;">
+                            150
+                        </h2>
+                        <span style="color:#ff5b61; font-size:20px; font-weight:700; letter-spacing:1px;">
+                            DPI
+                        </span>
+                        <div style="width:30px; height:3px; background:#ff5b61; margin:13px auto;"></div>
+                        <p style="color:#667085; font-size:16px; margin:0;">
+                            Draft / in-house prints
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 300 DPI -->
+                <div class="col-12 col-md-4 px-0 ps-md-2">
+                    <div class="text-center d-flex flex-column justify-content-center dpi-card"
+                        style="padding:22px 12px; min-height:175px; height:auto; background:#f6f7fb; border-radius:12px;">
+                        <h2 style="color:#303f80; font-size:48px; font-weight:700; margin:0;">
+                            300
+                        </h2>
+                        <span style="color:#ff5b61; font-size:20px; font-weight:700; letter-spacing:1px;">
+                            DPI
+                        </span>
+                        <div style="width:30px; height:3px; background:#ff5b61; margin:13px auto;"></div>
+                        <p style="color:#667085; font-size:16px; margin:0;">
+                            High-quality print
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-auto">
+            <span style="color:#9299aa; font-size:10px; letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#303f80; font-size:12px; font-weight:600;">
+                04
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .mod01-color-res-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .mod01-color-res-slide .color-mode-card {
+        min-height: auto !important;
+        padding: 18px 20px !important;
+        gap: 16px !important;
+    }
+
+    .mod01-color-res-slide .dpi-card {
+        min-height: auto !important;
+        padding: 18px 10px !important;
+    }
+
+    .mod01-color-res-slide .dpi-card h2 {
+        font-size: 38px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mod01-color-res-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .mod01-res-label {
+        font-size: 13px !important;
+    }
+
+    .mod01-color-res-slide .color-mode-card {
+        flex-direction: column;
+        align-items: flex-start !important;
+        padding: 16px !important;
+        gap: 12px !important;
+    }
+
+    .mod01-color-res-slide .dpi-card p {
+        font-size: 14px !important;
+    }
+}
+</style>
+ 
+
+<!--slide 5-->
+
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 mod01-formats-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Header -->
+        <div class="mb-2">
+            <span class="section mod01-fmt-label"
+                style="color:#ff5b61; font-size:18px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px; display:inline-block; margin-top:10px;">
+                MODULE 1 · INTRODUCTION TO GRAPHIC DESIGN
+            </span>
+
+            <h2 class="mod01-fmt-title"
+                style="color:#303f80; font-family:Poppins,sans-serif; font-size:clamp(24px, 3vw, 34px); font-weight:700; margin:8px 0 0;">
+                File Formats
+            </h2>
+        </div>
+
+        <!-- File Format Cards -->
+        <div class="mb-4">
+            <h6 style="color:#303f80; font-size:13px; font-weight:700; margin-bottom:14px;">
+                Know which format to use — and when.
+            </h6>
+
+            <div class="row g-3 g-md-4 mx-0 flex-grow-1">
+
+                <!-- PSD -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 format-card"
+                        style="background:#222e5d; padding:24px; min-height:0; border-radius:8px;">
+                        <span style="display:flex; align-items:center; justify-content:center; width:108px; height:49px; background:#ff5b61; color:#ffffff; font-family:Georgia,serif; font-size:17px; font-weight:bold;">
+                            PSD
+                        </span>
+                        <p class="format-desc" style="color:#ffffff; font-size:15px; line-height:1.5; margin-top:32px; margin-bottom:0;">
+                            Native Photoshop file. Editable layers, masks effects.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- JPG -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 format-card"
+                        style="background:#222e5d; padding:24px; min-height:0; border-radius:8px;">
+                        <span style="display:flex; align-items:center; justify-content:center; width:108px; height:49px; background:#F9E795; color:#202b68; font-family:Georgia,serif; font-size:17px; font-weight:bold;">
+                            JPG
+                        </span>
+                        <p class="format-desc" style="color:#ffffff; font-size:15px; line-height:1.5; margin-top:32px; margin-bottom:0;">
+                            Compressed raster image. Great for photos, small file size.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PNG -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 format-card"
+                        style="background:#222e5d; padding:24px; min-height:0; border-radius:8px;">
+                        <span style="display:flex; align-items:center; justify-content:center; width:108px; height:49px; background:#ff5b61; color:#ffffff; font-family:Georgia,serif; font-size:17px; font-weight:bold;">
+                            PNG
+                        </span>
+                        <p class="format-desc" style="color:#ffffff; font-size:15px; line-height:1.5; margin-top:32px; margin-bottom:0;">
+                            Raster image with transparency support. Web graphics &amp; logos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PDF -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 format-card"
+                        style="background:#222e5d; padding:24px; min-height:0; border-radius:8px;">
+                        <span style="display:flex; align-items:center; justify-content:center; width:108px; height:49px; background:#F9E795; color:#202b68; font-family:Georgia,serif; font-size:17px; font-weight:bold;">
+                            PDF
+                        </span>
+                        <p class="format-desc" style="color:#ffffff; font-size:14px; line-height:1.5; margin-top:32px; margin-bottom:0;">
+                            Portable document. Universal for print-ready files &amp; sharing.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- TIFF -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 format-card"
+                        style="background:#222e5d; padding:24px; min-height:0; border-radius:8px;">
+                        <span style="display:flex; align-items:center; justify-content:center; width:108px; height:49px; background:#ff5b61; color:#ffffff; font-family:Georgia,serif; font-size:17px; font-weight:bold;">
+                            TIFF
+                        </span>
+                        <p class="format-desc" style="color:#ffffff; font-size:14px; line-height:1.5; margin-top:32px; margin-bottom:0;">
+                            High-quality, lossless raster. Used in professional print.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SVG -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 format-card"
+                        style="background:#222e5d; padding:24px; min-height:0; border-radius:8px;">
+                        <span style="display:flex; align-items:center; justify-content:center; width:108px; height:49px; background:#F9E795; color:#202b68; font-family:Georgia,serif; font-size:17px; font-weight:bold;">
+                            SVG
+                        </span>
+                        <p class="format-desc" style="color:#ffffff; font-size:14px; line-height:1.5; margin-top:32px; margin-bottom:0;">
+                            Vector format for the web. Scalable, small, and editable in code.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-auto">
+            <span style="color:#9299aa; font-size:10px; letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#303f80; font-size:12px; font-weight:600;">
+                05
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .mod01-formats-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .mod01-formats-slide .format-card {
+        padding: 20px !important;
+    }
+
+    .mod01-formats-slide .format-desc {
+        margin-top: 24px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mod01-formats-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .mod01-fmt-label {
+        font-size: 13px !important;
+    }
+
+    .mod01-formats-slide .format-card {
+        padding: 18px !important;
+    }
+
+    .mod01-formats-slide .format-desc {
+        margin-top: 18px !important;
+        font-size: 13.5px !important;
+    }
+}
+</style>
+
+ 
+
+<!--slide 6-->
+
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 principles-1of2-slide"
+        style="height:auto; min-height:600px; width:100%; padding: 60px 65px; background-color: #202b68;">
+
+        <div class="mb-1">
+            <span class="section principles-label"
+                style="color:#ffffff; font-size:18px; font-weight:700; border-left:6px solid #fffefe; padding-left:12px; display:inline-block; margin-top: 10px;">
+                MODULE 1 · INTRODUCTION TO GRAPHIC DESIGN
+            </span>
+
+            <h2 class="principles-title"
+                style="color:#ffffff; font-family:Poppins,sans-serif; font-size:clamp(24px, 3vw, 34px); font-weight:700; margin:8px 0 0;">
+                Core Design Principles (1 of 2)
+            </h2>
+        </div>
+
+        <div class="mt-4 principles-list-wrap" style="width: 70%; max-width: 100%;">
+            <!-- 01 Alignment -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3 process"
+                style="background:#eef3fc; min-height:60px;">
+                <div class="flex-shrink-0"
+                    style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    01
+                </div>
+                <strong class="ms-2 principles-term" style="color:#202b68; font-size: 19px;">
+                    Alignment
+                </strong>
+                <small class="ms-md-auto principles-desc" style="color: #758098; font-size: 13px;">
+                    Elements line up to create order and a clean visual connection.
+                </small>
+            </div>
+
+            <!-- 02 Balance -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3 process"
+                style="background:#eef3fc; min-height:60px;">
+                <div class="flex-shrink-0"
+                    style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    02
+                </div>
+                <strong class="ms-2 principles-term" style="color:#202b68; font-size: 19px;">
+                    Balance
+                </strong>
+                <small class="ms-md-auto principles-desc" style="color: #758098; font-size: 13px;">
+                    Visual weight is distributed evenly — symmetrical or asymmetrical.
+                </small>
+            </div>
+
+            <!-- 03 Contrast -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3 process"
+                style="background:#eef3fc; min-height:60px;">
+                <div class="flex-shrink-0"
+                    style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    03
+                </div>
+                <strong class="ms-2 principles-term" style="color:#202b68; font-size: 19px;">
+                    Contrast
+                </strong>
+                <small class="ms-md-auto principles-desc" style="color: #758098; font-size: 13px;">
+                    Differences in color, size, or shape make key elements stand out.
+                </small>
+            </div>
+
+            <!-- 04 Hierarchy -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3 process"
+                style="background:#eef3fc; min-height:60px;">
+                <div class="flex-shrink-0"
+                    style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    04
+                </div>
+                <strong class="ms-2 principles-term" style="color:#202b68; font-size: 19px;">
+                    Hierarchy
+                </strong>
+                <small class="ms-md-auto principles-desc" style="color: #758098; font-size: 13px;">
+                    Guides the eye to what matters most, first.
+                </small>
+            </div>
+
+            <!-- 05 Proximity -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3 process"
+                style="background:#eef3fc; min-height:60px;">
+                <div class="flex-shrink-0"
+                    style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    05
+                </div>
+                <strong class="ms-2 principles-term" style="color:#202b68; font-size: 19px;">
+                    Proximity
+                </strong>
+                <small class="ms-md-auto principles-desc" style="color: #758098; font-size: 13px;">
+                    Related items are grouped together to show relationship.
+                </small>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-auto">
+            <span style="color:#ffffff;font-size:10px;letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#ffffff;font-size:12px;font-weight:600;">
+                06
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 1199.98px) {
+    .principles-1of2-slide .principles-list-wrap {
+        width: 85% !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .principles-1of2-slide {
+        min-height: auto !important;
+        padding: 32px 24px !important;
+    }
+
+    .principles-1of2-slide .principles-list-wrap {
+        width: 100% !important;
+    }
+
+    .principles-1of2-slide .principles-term {
+        font-size: 16.5px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .principles-1of2-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .principles-label {
+        font-size: 13px !important;
+    }
+
+    .principles-1of2-slide .process {
+        padding: 10px !important;
+    }
+
+    .principles-1of2-slide .principles-term {
+        font-size: 15px !important;
+    }
+
+    .principles-1of2-slide .principles-desc {
+        width: 100%;
+        padding-left: 46px;
+        font-size: 12px !important;
+    }
+}
+</style>
+ 
+
+             
+
+<!--slide 7-->
+
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 principles-2of2-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Header -->
+        <div class="mb-1">
+            <span class="section principles-2of2-label"
+                style="color:#ff5b61; font-size:18px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px; display:inline-block; margin-top:10px;">
+                MODULE 2 · DESIGN PRINCIPLES
+            </span>
+
+            <h2 class="principles-2of2-title"
+                style="color:#303f80; font-family:Poppins,sans-serif; font-size:clamp(24px, 3vw, 34px); font-weight:700; margin:8px 0 28px;">
+                Core Design Principles (2 of 2)
+            </h2>
+        </div>
+
+        <!-- Principles Grid -->
+        <div class="mb-4">
+            <div class="row g-3 g-md-4 mx-0 flex-grow-1">
+
+                <!-- 06 Repetition -->
+                <div class="col-12 col-md-6 px-0 px-md-2">
+                    <div class="h-100 d-flex flex-column justify-content-center principle-2of2-card"
+                        style="background:#222e5d; padding:18px; border-radius:20px;">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#F96167; color:#fcfcfc; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                                06
+                            </div>
+                            <h6 class="principle-2of2-heading"
+                                style="color:white; font-size:20px; font-weight:bold; margin:0; text-align:right;">
+                                Repetition
+                            </h6>
+                        </div>
+
+                        <p class="principle-2of2-desc"
+                            style="color:#ffffff; font-size:16px; line-height:1.6; margin:20px 0 0;">
+                            Reusing colors, fonts, and shapes builds unity across a design.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 07 White Space -->
+                <div class="col-12 col-md-6 px-0 px-md-2">
+                    <div class="h-100 d-flex flex-column justify-content-center principle-2of2-card"
+                        style="background:#222e5d; padding:18px; border-radius:20px;">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#F96167; color:#ffffff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                                07
+                            </div>
+                            <h6 class="principle-2of2-heading"
+                                style="color:white; font-size:20px; font-weight:bold; margin:0; text-align:right;">
+                                White Space
+                            </h6>
+                        </div>
+
+                        <p class="principle-2of2-desc"
+                            style="color:#ffffff; font-size:16px; line-height:1.6; margin:20px 0 0;">
+                            Empty space gives content room to breathe and improves focus.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 08 Scale -->
+                <div class="col-12 col-md-6 px-0 px-md-2">
+                    <div class="h-100 d-flex flex-column justify-content-center principle-2of2-card"
+                        style="background:#222e5d; padding:18px; border-radius:20px;">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#F96167; color:#f1f1f1; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                                08
+                            </div>
+                            <h6 class="principle-2of2-heading"
+                                style="color:white; font-size:20px; font-weight:bold; margin:0; text-align:right;">
+                                Scale
+                            </h6>
+                        </div>
+
+                        <p class="principle-2of2-desc"
+                            style="color:#ffffff; font-size:16px; line-height:1.6; margin:20px 0 0;">
+                            Varying size shows importance and creates dynamic compositions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 09 Consistency -->
+                <div class="col-12 col-md-6 px-0 px-md-2">
+                    <div class="h-100 d-flex flex-column justify-content-center principle-2of2-card"
+                        style="background:#222e5d; padding:18px; border-radius:20px;">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#F96167; color:#ffffff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                                09
+                            </div>
+                            <h6 class="principle-2of2-heading"
+                                style="color:white; font-size:20px; font-weight:bold; margin:0; text-align:right;">
+                                Consistency
+                            </h6>
+                        </div>
+
+                        <p class="principle-2of2-desc"
+                            style="color:#ffffff; font-size:16px; line-height:1.6; margin:20px 0 0;">
+                            Uniform styling across a project builds trust and recognition.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-auto">
+            <span style="color:#9299aa; font-size:10px; letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#303f80; font-size:12px; font-weight:600;">
+                07
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .principles-2of2-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .principles-2of2-title {
+        margin-bottom: 20px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .principles-2of2-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .principles-2of2-label {
+        font-size: 13px !important;
+    }
+
+    .principles-2of2-title {
+        margin-bottom: 16px !important;
+    }
+
+    .principles-2of2-slide .principle-2of2-card {
+        padding: 16px !important;
+        border-radius: 16px !important;
+    }
+
+    .principles-2of2-slide .principle-2of2-heading {
+        font-size: 17px !important;
+    }
+
+    .principles-2of2-slide .principle-2of2-desc {
+        font-size: 14px !important;
+        margin-top: 14px !important;
+    }
+}
+</style>
+
+ 
+<!--slide 8-->
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 mod03-colorwheel-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Header -->
+        <div class="mb-2">
+            <span class="section mod03-label"
+                style="color:#ff5b61; font-size:18px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px; display:inline-block; margin-top:10px;">
+                MODULE 3 · COLOR THEORY
+            </span>
+
+            <h2 class="mod03-title"
+                style="color:#303f80; font-family:Poppins,sans-serif; font-size:clamp(24px, 3vw, 34px); font-weight:700; margin:8px 0 0;">
+                The Color Wheel &amp; Harmonies
+            </h2>
+        </div>
+
+        <!-- Color Wheel & Harmonies -->
+        <div class="mb-4">
+            <div class="row g-4 align-items-center mx-0 flex-grow-1">
+
+                <!-- Left: Color Wheel Image -->
+                <div class="col-12 col-lg-5 d-flex justify-content-center align-items-center px-0">
+                    <img src="./Color Wheel Infographic with Color Theory Labels.png"
+                        alt="Color wheel infographic showing color harmonies"
+                        class="img-fluid color-wheel-img"
+                        style="width:400px; max-width:100%; height:auto; max-height:380px; object-fit:contain;">
+                </div>
+
+                <!-- Right: Harmonies List -->
+                <div class="col-12 col-lg-7 px-0 ps-lg-2">
+                    <div class="mt-2 mt-lg-3 harmonies-list-wrap" style="width:90%; max-width:100%;">
+
+                        <!-- 01 Complementary -->
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3 process"
+                            style="background:#eef3fc; min-height:80px;">
+                            <div class="flex-shrink-0"
+                                style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                                01
+                            </div>
+                            <strong class="ms-2 harmony-term" style="color:#202b68; font-size:19px;">
+                                Complementary
+                            </strong>
+                            <small class="ms-md-auto harmony-desc" style="color:#758098; font-size:13px;">
+                                Colors opposite each other on the wheel — high contrast &amp; vibrant energy.
+                            </small>
+                        </div>
+
+                        <!-- 02 Analogous -->
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3 process"
+                            style="background:#eef3fc; min-height:80px;">
+                            <div class="flex-shrink-0"
+                                style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                                02
+                            </div>
+                            <strong class="ms-2 harmony-term" style="color:#202b68; font-size:19px;">
+                                Analogous
+                            </strong>
+                            <small class="ms-md-auto harmony-desc" style="color:#758098; font-size:13px;">
+                                Colors next to each other on the wheel — harmonious &amp; comfortable to view.
+                            </small>
+                        </div>
+
+                        <!-- 03 Monochromatic -->
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3 p-2 rounded-3 process"
+                            style="background:#eef3fc; min-height:80px;">
+                            <div class="flex-shrink-0"
+                                style="width:38px;height:38px;background:#202b68;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                                03
+                            </div>
+                            <strong class="ms-2 harmony-term" style="color:#202b68; font-size:19px;">
+                                Monochromatic
+                            </strong>
+                            <small class="ms-md-auto harmony-desc" style="color:#758098; font-size:13px;">
+                                Tints, tones &amp; shades of a single hue — cohesive &amp; elegant.
+                            </small>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-auto">
+            <span style="color:#9299aa; font-size:10px; letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#303f80; font-size:12px; font-weight:600;">
+                08
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .mod03-colorwheel-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .mod03-colorwheel-slide .color-wheel-img {
+        width: 280px !important;
+        max-height: 280px !important;
+    }
+
+    .mod03-colorwheel-slide .harmonies-list-wrap {
+        width: 100% !important;
+    }
+
+    .mod03-colorwheel-slide .harmony-term {
+        font-size: 16.5px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mod03-colorwheel-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .mod03-label {
+        font-size: 13px !important;
+    }
+
+    .mod03-colorwheel-slide .color-wheel-img {
+        width: 220px !important;
+        max-height: 220px !important;
+    }
+
+    .mod03-colorwheel-slide .process {
+        min-height: 64px !important;
+        padding: 10px !important;
+    }
+
+    .mod03-colorwheel-slide .harmony-term {
+        font-size: 15px !important;
+    }
+
+    .mod03-colorwheel-slide .harmony-desc {
+        width: 100%;
+        padding-left: 46px;
+        font-size: 12px !important;
+    }
+}
+</style>
+
+
+<!--slide 9-->
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 mod03-psych-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Header -->
+        <div class="mb-1">
+            <span class="section mod03-psych-label"
+                style="color:#ff5b61; font-size:18px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px; display:inline-block; margin-top:10px;">
+                MODULE 3 · COLOR THEORY
+            </span>
+
+            <h2 class="mod03-psych-title"
+                style="color:#303f80; font-family:Poppins,sans-serif; font-size:clamp(24px, 3vw, 34px); font-weight:700; margin:8px 0 0;">
+                Brand Colors &amp; Color Psychology
+            </h2>
+        </div>
+
+        <!-- Color Psychology Cards -->
+        <div class="mb-4">
+            <h6 class="mod03-psych-lead" style="color:#303f80; font-size:13px; font-weight:700; margin-bottom:20px;">
+                Color choice shapes how an audience feels about a brand before they read a single word.
+            </h6>
+
+            <div class="row g-3 g-md-4 mx-0 flex-grow-1">
+
+                <!-- Red -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 d-flex flex-column justify-content-center psych-card"
+                        style="background:#222e5d; padding:18px; border-radius:8px;">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#ff020a; color:#222e5d; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                            </div>
+                            <h6 class="psych-color-name"
+                                style="color:white; font-size:20px; font-weight:bold; margin:0; text-align:right;">
+                                Red
+                            </h6>
+                        </div>
+                        <p class="psych-color-desc"
+                            style="color:#ffffff; font-size:16px; line-height:1.6; margin:20px 0 0;">
+                            Energy, urgency, passion
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Blue -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 d-flex flex-column justify-content-center psych-card"
+                        style="background:#222e5d; padding:18px; border-radius:8px;">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#2e6fe8; color:#222e5d; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                            </div>
+                            <h6 class="psych-color-name"
+                                style="color:white; font-size:20px; font-weight:700; margin:0; text-align:right;">
+                                Blue
+                            </h6>
+                        </div>
+                        <p class="psych-color-desc"
+                            style="color:#ffffff; font-size:16px; line-height:1.6; margin:20px 0 0;">
+                            Trust, calm, stability
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Green -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 d-flex flex-column justify-content-center psych-card"
+                        style="background:#222e5d; padding:18px; border-radius:8px;">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#05aa44; color:#222e5d; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                            </div>
+                            <h6 class="psych-color-name"
+                                style="color:white; font-size:20px; font-weight:700; margin:0; text-align:right;">
+                                Green
+                            </h6>
+                        </div>
+                        <p class="psych-color-desc"
+                            style="color:#ffffff; font-size:16px; line-height:1.6; margin:20px 0 0;">
+                            Growth, health, nature
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Yellow -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 d-flex flex-column justify-content-center psych-card"
+                        style="background:#222e5d; padding:18px; border-radius:8px;">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#ebd350; color:#222e5d; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                            </div>
+                            <h6 class="psych-color-name"
+                                style="color:white; font-size:20px; font-weight:700; margin:0; text-align:right;">
+                                Yellow
+                            </h6>
+                        </div>
+                        <p class="psych-color-desc"
+                            style="color:#ffffff; font-size:16px; line-height:1.6; margin:20px 0 0;">
+                            Optimism, warmth, attention
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Purple -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 d-flex flex-column justify-content-center psych-card"
+                        style="background:#222e5d; padding:18px; border-radius:8px;">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#7a3fe8; color:#222e5d; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                            </div>
+                            <h6 class="psych-color-name"
+                                style="color:white; font-size:20px; font-weight:700; margin:0; text-align:right;">
+                                Purple
+                            </h6>
+                        </div>
+                        <p class="psych-color-desc"
+                            style="color:#ffffff; font-size:16px; line-height:1.6; margin:20px 0 0;">
+                            Luxury, creativity, wisdom
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Black -->
+                <div class="col-12 col-sm-6 col-lg-4 px-0 px-sm-2">
+                    <div class="h-100 d-flex flex-column justify-content-center psych-card"
+                        style="background:#222e5d; padding:18px; border-radius:8px;">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#080808; color:#222e5d; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                            </div>
+                            <h6 class="psych-color-name"
+                                style="color:white; font-size:20px; font-weight:700; margin:0; text-align:right;">
+                                BLACK
+                            </h6>
+                        </div>
+                        <p class="psych-color-desc"
+                            style="color:#ffffff; font-size:16px; line-height:1.6; margin:20px 0 0;">
+                            Elegance, power, sophistication
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-auto">
+            <span style="color:#9299aa; font-size:10px; letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#303f80; font-size:12px; font-weight:600;">
+                09
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .mod03-psych-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .mod03-psych-slide .psych-card {
+        padding: 16px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mod03-psych-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .mod03-psych-label {
+        font-size: 13px !important;
+    }
+
+    .mod03-psych-lead {
+        margin-bottom: 14px !important;
+    }
+
+    .mod03-psych-slide .psych-color-name {
+        font-size: 17px !important;
+    }
+
+    .mod03-psych-slide .psych-color-desc {
+        font-size: 14px !important;
+        margin-top: 14px !important;
+    }
+}
+</style>
+
+
+<!--slide 10-->
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 mod04-typefaces-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Header -->
+        <div class="mb-2">
+            <span class="section mod04-label"
+                style="color:#ff5b61; font-size:18px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px; display:inline-block; margin-top:10px;">
+                MODULE 4 · TYPOGRAPHY
+            </span>
+
+            <h2 class="mod04-title"
+                style="color:#303f80; font-family:Poppins,sans-serif; font-size:clamp(24px, 3vw, 34px); font-weight:700; margin:8px 0 15px;">
+                Typefaces &amp; Pairing
+            </h2>
+        </div>
+
+        <!-- Serif & Sans-Serif Cards -->
+        <div class="mb-4">
+            <div class="row g-3 mx-0">
+                <!-- SERIF -->
+                <div class="col-12 col-md-6 px-0 pe-md-2">
+                    <div class="d-flex align-items-center gap-4 typeface-card"
+                        style="min-height:165px; height:auto; padding:22px 25px; background:#f6f7fb; border-radius:12px;">
+                        <div class="typeface-sample-wrap" style="flex-shrink:0;">
+                            <div class="typeface-sample"
+                                style="width:125px; min-width:125px; color:#303f80; font-family:serif; font-size:62px; font-weight:700; line-height:1;">
+                                Aa
+                            </div>
+                        </div>
+
+                        <div>
+                            <p style="color:#303f80; font-size:20px; font-weight:bold; margin-bottom:7px; font-family:serif;">
+                                SERIF
+                            </p>
+                            <p style="color:#667085; font-size:12px; line-height:1.7; margin:0;">
+                                Has small strokes at letter ends.
+                                <br>
+                                Traditional, elegant, trustworthy.
+                                <br>
+                                e.g. Cambria, Times New Roman
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SANS-SERIF -->
+                <div class="col-12 col-md-6 px-0 ps-md-2">
+                    <div class="d-flex align-items-center gap-4 typeface-card"
+                        style="min-height:165px; height:auto; padding:22px 25px; background:#303f80; border-radius:12px;">
+                        <div class="typeface-sample-wrap" style="flex-shrink:0;">
+                            <div class="typeface-sample"
+                                style="width:125px; min-width:125px; color:#ffffff; font-family:sans-serif; font-size:62px; font-weight:700; line-height:1;">
+                                Aa
+                            </div>
+                        </div>
+
+                        <div>
+                            <p style="color:#fff; font-size:20px; font-weight:bold; margin-bottom:7px;">
+                                SANS-SERIF
+                            </p>
+                            <p style="color:#e0e4f3; font-size:12px; line-height:1.7; margin:0;">
+                                Clean strokes, no serifs.
+                                <br>
+                                Modern, minimal, highly readable.
+                                <br>
+                                e.g. Calibri, Arial
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Display Fonts & Font Pairing -->
+        <div class="row g-4 g-md-5 mt-1 mx-0">
+            <div class="col-12 col-md-6 px-0 pe-md-3">
+                <h6 class="type-subhead" style="color:#ff5b61; font-size:20px; margin-bottom:20px; font-weight:bold;">
+                    DISPLAY FONTS
+                </h6>
+                <p class="type-body-copy" style="color:#17213d; font-size:16px; line-height:1.7; margin-bottom:0;">
+                    Bold, decorative fonts used sparingly for headlines, posters &amp; logos — designed to grab attention, not for body text.
+                </p>
+            </div>
+
+            <div class="col-12 col-md-6 px-0 ps-md-3">
+                <h6 class="type-subhead" style="color:#ff5b61; font-size:20px; margin-bottom:20px; font-weight:bold;">
+                    FONT PAIRING
+                </h6>
+                <ul class="type-pairing-list" style="font-size:16px; color:#17213d; line-height:1.7; padding-left:20px; margin-bottom:0;">
+                    <li>Pair a serif header with a sans-serif body (or vice versa)</li>
+                    <li>Limit a design to 2–3 typefaces max</li>
+                    <li>Use weight &amp; size to create contrast, not more fonts</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4">
+            <span style="color:#9299aa; font-size:10px; letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#303f80; font-size:12px; font-weight:600;">
+                10
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .mod04-typefaces-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .mod04-typefaces-slide .typeface-card {
+        min-height: auto !important;
+        padding: 18px 20px !important;
+        gap: 16px !important;
+    }
+
+    .mod04-typefaces-slide .typeface-sample {
+        width: 84px !important;
+        min-width: 84px !important;
+        font-size: 48px !important;
+    }
+
+    .mod04-typefaces-slide .type-subhead {
+        margin-bottom: 14px !important;
+        font-size: 18px !important;
+    }
+
+    .mod04-typefaces-slide .type-body-copy,
+    .mod04-typefaces-slide .type-pairing-list {
+        font-size: 14.5px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mod04-typefaces-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .mod04-label {
+        font-size: 13px !important;
+    }
+
+    .mod04-typefaces-slide .typeface-card {
+        flex-direction: column;
+        align-items: flex-start !important;
+        padding: 16px !important;
+        gap: 10px !important;
+    }
+
+    .mod04-typefaces-slide .typeface-sample {
+        width: auto !important;
+        min-width: 0 !important;
+        font-size: 42px !important;
+    }
+
+    .mod04-typefaces-slide .type-subhead {
+        font-size: 16.5px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .mod04-typefaces-slide .type-body-copy,
+    .mod04-typefaces-slide .type-pairing-list {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+    }
+}
+</style>
+
+
+<!--slide 11-->
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 mod04-mechanics-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Header -->
+        <div class="mb-2">
+            <span class="section mod04-mech-label"
+                style="color:#ff5b61; font-size:18px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px; display:inline-block; margin-top:10px;">
+                MODULE 4 · TYPOGRAPHY
+            </span>
+
+            <h2 class="mod04-mech-title"
+                style="color:#303f80; font-family:Poppins,sans-serif; font-size:clamp(24px, 3vw, 34px); font-weight:700; margin:8px 0 15px;">
+                Type Mechanics &amp; Hierarchy
+            </h2>
+        </div>
+
+        <!-- Type Mechanics Cards -->
+        <div class="row g-3 mb-4 mx-0">
+            <!-- FONT WEIGHTS -->
+            <div class="col-12 col-sm-6 col-lg-3 px-0 px-sm-2">
+                <div class="h-100 mechanics-card"
+                    style="background:#f6f6f9; min-height:155px; height:auto; padding:15px; border-radius:8px;">
+                    <div style="width:22px; height:22px; background:#ff6269; border-radius:50%;"></div>
+                    <h6 class="mechanics-heading"
+                        style="color:#303f80; font-family:poppins; font-size:20px; font-weight:bold; margin:16px 0 14px;">
+                        Font Weights
+                    </h6>
+                    <p style="color:#17213d; font-size:13px; line-height:1.5; margin:0;">
+                        Light to bold variations of a typeface, used to build emphasis.
+                    </p>
+                </div>
+            </div>
+
+            <!-- KERNING -->
+            <div class="col-12 col-sm-6 col-lg-3 px-0 px-sm-2">
+                <div class="h-100 mechanics-card"
+                    style="background:#f6f6f9; min-height:155px; height:auto; padding:15px; border-radius:8px;">
+                    <div style="width:22px; height:22px; background:#f9e58b; border-radius:50%;"></div>
+                    <h6 class="mechanics-heading"
+                        style="color:#303f80; font-family:poppins; font-size:20px; font-weight:bold; margin:16px 0 14px;">
+                        Kerning
+                    </h6>
+                    <p style="color:#17213d; font-size:13px; line-height:1.5; margin:0;">
+                        Space adjustment between two specific letter pairs.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LEADING -->
+            <div class="col-12 col-sm-6 col-lg-3 px-0 px-sm-2">
+                <div class="h-100 mechanics-card"
+                    style="background:#f6f6f9; min-height:155px; height:auto; padding:15px; border-radius:8px;">
+                    <div style="width:22px; height:22px; background:#ff6269; border-radius:50%;"></div>
+                    <h6 class="mechanics-heading"
+                        style="color:#303f80; font-family:poppins; font-size:20px; font-weight:bold; margin:16px 0 14px;">
+                        Leading
+                    </h6>
+                    <p style="color:#17213d; font-size:13px; line-height:1.5; margin:0;">
+                        Vertical space between lines of text (line height).
+                    </p>
+                </div>
+            </div>
+
+            <!-- TRACKING -->
+            <div class="col-12 col-sm-6 col-lg-3 px-0 px-sm-2">
+                <div class="h-100 mechanics-card"
+                    style="background:#f6f6f9; min-height:155px; height:auto; padding:15px; border-radius:8px;">
+                    <div style="width:22px; height:22px; background:#f9e58b; border-radius:50%;"></div>
+                    <h6 class="mechanics-heading"
+                        style="color:#303f80; font-family:poppins; font-size:20px; font-weight:bold; margin:16px 0 14px;">
+                        Tracking
+                    </h6>
+                    <p style="color:#17213d; font-size:13px; line-height:1.5; margin:0;">
+                        Uniform spacing adjustment across a block of text.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Text Hierarchy Box -->
+        <div class="mb-3">
+            <h6 style="color:#ff6269; font-size:18px; font-weight:600; margin-bottom:10px;">
+                TEXT HIERARCHY
+            </h6>
+            <div class="hierarchy-box"
+                style="background:#303f80; padding:24px 34px; min-height:178px; height:auto; border-radius:20px;">
+                <h1 class="hierarchy-h1"
+                    style="color:#ffffff; font-family:Georgia,serif; font-size:30px; font-weight:bold; margin:0 0 12px;">
+                    HEADLINE
+                </h1>
+                <h6 class="hierarchy-sub"
+                    style="color:#ffe58a; font-size:13px; margin-bottom:16px;">
+                    Subheading guides the reader to the next level of detail
+                </h6>
+                <p class="hierarchy-body"
+                    style="color:#ffffff; font-size:13px; line-height:1.6; margin:0;">
+                    Body copy sits at the base of the hierarchy — smaller, readable, and used for supporting detail that doesn't need to compete for attention.
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-auto">
+            <span style="color:#9299aa; font-size:10px; letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#303f80; font-size:12px; font-weight:600;">
+                11
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .mod04-mechanics-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .mod04-mechanics-slide .mechanics-card {
+        min-height: auto !important;
+        padding: 16px !important;
+    }
+
+    .mod04-mechanics-slide .hierarchy-box {
+        min-height: auto !important;
+        padding: 20px 24px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mod04-mechanics-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .mod04-mech-label {
+        font-size: 13px !important;
+    }
+
+    .mod04-mechanics-slide .mechanics-heading {
+        font-size: 17px !important;
+        margin: 12px 0 10px !important;
+    }
+
+    .mod04-mechanics-slide .hierarchy-box {
+        padding: 16px 18px !important;
+        border-radius: 16px !important;
+    }
+
+    .mod04-mechanics-slide .hierarchy-h1 {
+        font-size: 24px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .mod04-mechanics-slide .hierarchy-sub {
+        margin-bottom: 12px !important;
+    }
+}
+</style>
+
+
+<!--slide 12-->
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 capstone-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Heading -->
+        <div class="overview mb-3">
+            <span class="section capstone-label"
+                style="color:#ff5b61; font-size:18px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px; display:inline-block; margin-top:10px;">
+                CAPSTONE PROJECT
+            </span>
+
+            <h2 class="capstone-title"
+                style="color:#202b68; font-family:Poppins,serif; font-size:clamp(24px, 3vw, 36px); font-weight:bold; margin-top:10px;">
+                Apply What You've Learned
+            </h2>
+
+            <p class="capstone-lead mt-3" style="color:#141a35; font-size:16px; line-height:1.6; margin-bottom:0;">
+                Put design fundamentals, color theory, and typography into practice with two real deliverables.
+            </p>
+        </div>
+
+        <!-- Deliverables Cards -->
+        <div class="row cap-4 g-3 mx-0">
+            <div class="col-12 col-md-6 px-0 pe-md-2">
+                <div class="capstone-card"
+                    style="height:100%; min-height:270px; background:#eef3fc; border-radius:15px; padding:25px; border-top:5px solid #202b68;">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                        <span class="capstone-card-title"
+                            style="font-size:20px; font-weight:700; color:#202b68; letter-spacing:0.5px; line-height:1.3;">
+                            Linkedin Cover Image
+                            <br>
+                            For Automechanika Show
+                        </span>
+
+                        <span style="width:42px; height:42px; border-radius:50%; background:#202b68; color:white; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">
+                            01
+                        </span>
+                    </div>
+
+                    <ul class="capstone-list-01"
+                        style="color:#202b68; font-size:14px; line-height:1.8; padding-left:20px; margin-bottom:0;">
+                        <li>Design a simple poster for a fictional or real event</li>
+                        <li>Apply hierarchy, alignment &amp; contrast</li>
+                        <li>Use one primary + one accent color</li>
+                        <li>Pair a display font with a readable body font</li>
+                        <li>Export as a print-ready 300 DPI PDF</li>
+                        <li>File types: PSD, JPG, PNG, TIFF</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 px-0 ps-md-2">
+                <div class="capstone-card"
+                    style="height:100%; min-height:270px; background:#f7edef; border-radius:15px; padding:25px; border-top:5px solid #ff5b61;">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                        <span class="capstone-card-title"
+                            style="font-size:20px; font-weight:700; color:#ff5b61; letter-spacing:0.5px; line-height:1.3;">
+                            Social Media Post
+                            <br>
+                            (Linkedin Poster design for Automechanika Show)
+                        </span>
+
+                        <span style="width:42px; height:42px; border-radius:50%; background:#ff5b61; color:white; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">
+                            02
+                        </span>
+                    </div>
+
+                    <ul class="capstone-list-02"
+                        style="color:#202b68; font-size:16px; line-height:1.8; padding-left:20px; margin-bottom:0;">
+                        <li>Design a square (1080×1080px) social post</li>
+                        <li>Follow the same brand color palette</li>
+                        <li>Keep text hierarchy clear at small sizes</li>
+                        <li>Use white space intentionally</li>
+                        <li>Export as a 72 DPI PNG/JPG for web</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2" style="margin-top:14px;">
+            <span style="color:#9299aa; font-size:10px; letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#303f80; font-size:12px; font-weight:600;">
+                12
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .capstone-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .capstone-slide .capstone-card {
+        min-height: auto !important;
+        padding: 20px !important;
+    }
+
+    .capstone-slide .capstone-card-title {
+        font-size: 17.5px !important;
+    }
+
+    .capstone-slide .capstone-list-02 {
+        font-size: 14.5px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .capstone-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .capstone-label {
+        font-size: 13px !important;
+    }
+
+    .capstone-lead {
+        font-size: 14px !important;
+    }
+
+    .capstone-slide .capstone-card {
+        padding: 16px !important;
+    }
+
+    .capstone-slide .capstone-card-title {
+        font-size: 16px !important;
+    }
+
+    .capstone-slide .capstone-list-01,
+    .capstone-slide .capstone-list-02 {
+        font-size: 13.5px !important;
+        line-height: 1.65 !important;
+    }
+}
+</style>
+
+
+
+
+                    
+
+
+                    <!--slide 13-->
+<div class="carousel-item">
+    <div class="d-flex flex-column justify-content-center bg-subtle-warning bg-2 rounded-5 next-steps-slide"
+        style="height:auto; min-height:600px; width:100%; padding:40px 35px; background-color:white;">
+
+        <!-- Header -->
+        <div class="mb-2">
+            <span class="section next-steps-label"
+                style="color:#ff5b61; font-size:18px; font-weight:700; border-left:6px solid #ff5b61; padding-left:12px; display:inline-block; margin-top:10px;">
+                Next Steps
+            </span>
+
+            <h2 class="next-steps-title"
+                style="color:#303f80; font-family:Poppins,sans-serif; font-size:clamp(24px, 3vw, 34px); font-weight:700; margin:8px 0 20px;">
+                From Learning to Creative Practice
+            </h2>
+        </div>
+
+        <!-- Cards -->
+        <div class="mb-4">
+            <div class="row g-3 g-md-4 mx-0 flex-grow-1">
+
+                <!-- 01 Review -->
+                <div class="col-12 col-md-4 px-0 px-md-2">
+                    <div class="h-100 d-flex flex-column justify-content-center next-step-card"
+                        style="background:#F7F7FA; padding:18px; min-height:250px; border-radius:20px; border-left:8px solid #f2a900;">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#ff020a; color:#ffffff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                                01
+                            </div>
+                            <h6 class="next-step-heading"
+                                style="color:#222e5d; font-size:20px; font-weight:bold; margin:0; text-align:right;">
+                                Review
+                            </h6>
+                        </div>
+
+                        <p class="next-step-desc"
+                            style="color:#000000; font-size:15px; line-height:1.6; margin:18px 0 0;">
+                            Revisit design principles, color theory, and typography concepts. Review your notes, strengthen your understanding, and refresh key fundamentals before moving on to Week 2.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 02 Practice -->
+                <div class="col-12 col-md-4 px-0 px-md-2">
+                    <div class="h-100 d-flex flex-column justify-content-center next-step-card"
+                        style="background:#F7F7FA; padding:18px; min-height:250px; border-radius:20px; border-left:8px solid #f2a900;">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#ff020a; color:#ffffff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                                02
+                            </div>
+                            <h6 class="next-step-heading"
+                                style="color:#222e5d; font-size:20px; font-weight:700; margin:0; text-align:right;">
+                                Practice
+                            </h6>
+                        </div>
+
+                        <p class="next-step-desc"
+                            style="color:#000000; font-size:15px; line-height:1.6; margin:18px 0 0;">
+                            Complete the event poster and social media post projects in Photoshop, applying design principles, color theory, and typography to create professional designs.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 03 Present -->
+                <div class="col-12 col-md-4 px-0 px-md-2">
+                    <div class="h-100 d-flex flex-column justify-content-center next-step-card"
+                        style="background:#F7F7FA; padding:18px; min-height:250px; border-radius:20px; border-left:8px solid #f2a900;">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                            <div style="width:55px; height:55px; min-width:55px; background:#ff020a; color:#ffffff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0;">
+                                03
+                            </div>
+                            <h6 class="next-step-heading"
+                                style="color:#222e5d; font-size:20px; font-weight:700; margin:0; text-align:right;">
+                                Present
+                            </h6>
+                        </div>
+
+                        <p class="next-step-desc"
+                            style="color:#000000; font-size:15px; line-height:1.6; margin:18px 0 0;">
+                            Share your completed capstone files for feedback, receive constructive suggestions, and identify areas for improvement.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-auto">
+            <span style="color:#9299aa; font-size:10px; letter-spacing:.5px;">
+                PHOTOSHOP TRAINING · WEEK 1 · DESIGN FUNDAMENTALS
+            </span>
+
+            <span style="color:#303f80; font-size:12px; font-weight:600;">
+                13
+            </span>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 991.98px) {
+    .next-steps-slide {
+        min-height: auto !important;
+        padding: 28px 22px !important;
+    }
+
+    .next-steps-title {
+        margin-bottom: 16px !important;
+    }
+
+    .next-steps-slide .next-step-card {
+        min-height: auto !important;
+        padding: 18px !important;
+    }
+
+    .next-steps-slide .next-step-desc {
+        font-size: 14.5px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .next-steps-slide {
+        padding: 20px 14px !important;
+        border-radius: 20px !important;
+    }
+
+    .next-steps-label {
+        font-size: 13px !important;
+    }
+
+    .next-steps-slide .next-step-card {
+        padding: 16px !important;
+        border-radius: 16px !important;
+    }
+
+    .next-steps-slide .next-step-heading {
+        font-size: 17.5px !important;
+    }
+
+    .next-steps-slide .next-step-desc {
+        font-size: 14px !important;
+        margin-top: 14px !important;
+    }
+}
+</style>                
+
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+  </div>
+                </div>
+
+ 
+
+                <!-- buttons below the slide -->
+
+                <div class="d-flex justify-content-between align-items-center mt-3 px-2">
+
+                    <button class="slide-nav-btn" type="button" data-bs-target="#carouselExampleContent" data-bs-slide="prev">
+
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+
+                    </button>
+
+                    <button class="slide-nav-btn" type="button" data-bs-target="#carouselExampleContent" data-bs-slide="next">
+
+                        Next <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+ 
+
+            </div>
+
+ 
+
+        </div>
+
+ 
+
+    </div>
+
+ 
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const sidebar = document.getElementById('categorySidebar');
+    const toggleBtn = document.getElementById('sidebarToggleBtn');
+
+    if (sidebar && toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+            const isExpanded = sidebar.classList.toggle('expanded');
+            toggleBtn.setAttribute('aria-expanded', isExpanded);
+        });
+    }
+</script>
+
+</body>
+
+ 
+
+</html>
